@@ -203,7 +203,7 @@ Syntax colors (syntax-keyword blue-violet, syntax-type teal, syntax-function plu
 
 One centered column, max 1200px, with fluid gutters (`clamp(20px, 4vw, 40px)`). Spacing runs on a 4px base (4, 8, 12, 16, 24, 32, 48, 64, 96); groups are tight (8–16px) and sections are separated generously (64px between project-page sections, 48px between systems).
 
-- **Home:** compact site header (logo, name, role, location, nav), a one-paragraph intro, then the project index. S.O.R.N. is the lead tile (7/5 split of image and text); the other six run in a 3-column grid (2 below 1024px, 1 below 640px). An About strip with the portrait closes the page.
+- **Home:** compact site header (logo, name, role, location, nav), a one-paragraph intro, then the project index: a vertical list of all seven projects, one hairline-separated row each, in the same order as the resume. An About strip with the portrait closes the page.
 - **Project page:** back link, title and lede, a TL;DR fact row (6 columns, 3 below 1024px, 2 below 640px), a 16:9 hero (YouTube facade or placeholder cover), Overview beside My contributions, then Systems: a two-column grid (text and media left, code right) that stacks below 960px. Media-only systems span full width with a 2-up clip grid. Screenshots run in a horizontal scroll-snap strip. A previous/next pager loops through all seven projects.
 - **Breakpoints:** 640px (`40rem`), 896px (`56rem`), 960px (`60rem`), 1024px (`64rem`), plus 368px (`23rem`) where the nav wraps.
 
@@ -229,8 +229,8 @@ Gently rounded and consistent: 4px (sm) on small controls (nav links, code tabs,
 ### Navigation
 Text links in Ink 2 at UI size, 44px tall hit area. Hover adds a Surface wash. The current page (or "Work" on any project page) is Ink with a 2px vermilion underline. External links carry a small up-right arrow. On phones the five links sit in one row; below 368px they wrap.
 
-### Project tile
-Cover in a 16:10 frame (S.O.R.N. at 16:9), then title with the year in mono on the right, role, a two-line clamped description, engine / language / team as a slash-separated mono list, and a status line: a filled green dot for released work, a hollow dot otherwise. The whole tile is one link (stretched title link); hover scales the cover by 2.5% over 700ms and turns the title Deep Vermilion. Keyboard focus outlines the cover.
+### Project row
+A fast-scanning list, one row per project: a small 16:10 cover, then title with the year in mono beside it, role, engine / language / team as a slash-separated mono list, and a one-line (ellipsis-truncated) description, with the status line and links at the row's end — a filled green dot for released work, a hollow dot otherwise, above a "Case study" link and, where a public repo exists, a second "Team repo" or "Code" link. The whole row is clickable via a stretched case-study link; the code link sits in its own stacking context above that overlay so both stay independently focusable and keyboard-reachable. Hover scales the cover by 2.5% over 700ms and turns the title Deep Vermilion. Keyboard focus outlines the whole row. Below 640px the cover sits beside the title and the status/links wrap to a full-width line under it.
 
 ### Placeholder cover
 For projects without screenshots (Bit Snake, Interactive Novel): a typographic cover in the same frame, title set large, with a mono line above and a mono meta row below ("Screenshots coming soon"). Bit Snake is Ink with mono title; Interactive Novel is Surface 2 with grotesk title. Swap the `div.cover-type` for an `<img>` when screenshots arrive.
