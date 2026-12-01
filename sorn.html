@@ -1,403 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>S.O.R.N.</title>
-    <link rel="stylesheet" href="Styles/stylesheet.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-    <style>
-        :root {
-            /* Swap this per project */
-            --project-bg-image: url("../Images/SORN/SORNCover.PNG");
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S.O.R.N. — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="S.O.R.N. case study: mech customization in Unreal Engine 5 C++ and the Gameplay Ability System, plus four weapons. Released free on Steam.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="S.O.R.N. — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="S.O.R.N. case study: mech customization in Unreal Engine 5 C++ and the Gameplay Ability System, plus four weapons. Released free on Steam.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/SORN/SORNCover.PNG">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
 </head>
-
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="navbar_container">
-            <a href="index.html" id="navbar_logo">
-                <img src="Images/logo.png" alt="Kaue King Logo" class="logo-image" />
-            </a>
-            <div class="navbar_toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <ul class="navbar_menu">
-                <li class="navbar_item"><a href="index.html" class="navbar_links">Home</a></li>
-                <li class="navbar_item"><a href="resume.html" class="navbar_links">Resume</a></li>
-            </ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html" class="is-active">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap crumb"><a class="text-link" href="index.html"><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All projects</a></div>
+
+    <header class="wrap case-head">
+      <h1>S.O.R.N.</h1>
+      <p class="case-head__lede">A third-person action mech shooter built by a 15-person student team in Unreal Engine 5. I built the mech customization system and four of the six weapons.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Systems Programmer<small>Sentinel Games</small></dd></div>
+        <div><dt>Team</dt><dd>15-person student team<small>4 programmers</small></dd></div>
+        <div><dt>Engine</dt><dd>Unreal Engine 5<small>C++, Gameplay Ability System</small></dd></div>
+        <div><dt>Duration</dt><dd>Dec 2025 – May 2026</dd></div>
+        <div><dt>Platform / status</dt><dd>PC<small>Released free on Steam, Apr 30 2026 · 95% positive (48 reviews)</small></dd></div>
+        <div><dt>Links</dt><dd class="facts__links"><a href="https://store.steampowered.com/app/4606740/SORN/">Steam<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></dd></div>
+      </dl>
+    </header>
+
+    <figure class="wrap hero-media">
+      <div class="frame">
+        <div class="yt" data-yt="f8_dOA7EJJQ" data-title="S.O.R.N. vertical slice hero video">
+          <button class="yt__button" type="button" aria-label="Play video: S.O.R.N. vertical slice hero video (loads YouTube)">
+            <img src="https://i.ytimg.com/vi/f8_dOA7EJJQ/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+            <span class="yt__play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/></svg>Play video</span>
+          </button>
         </div>
-    </nav>
+      </div>
+      <figcaption>S.O.R.N. vertical slice hero video, on YouTube (Paul Saturno). Loads from youtube-nocookie.com when you press play.</figcaption>
+    </figure>
 
-    <!-- Project Header -->
-    <section class="project-header">
-        <div class="container">
-            <h1>S.O.R.N.</h1>
-
-            <div class="project-info-grid">
-                <div>
-                    <div class="header-video">
-                        <div class="video-container">
-                            <iframe width="560" height="315"
-                                src="https://www.youtube.com/embed/f8_dOA7EJJQ?si=ByIdhQIlKJQIo-rw"
-                                title="YouTube video player" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                        </div>
-                    </div>
-
-                    <br />
-                    <h3>Game Overview</h3>
-                    <p>
-                        Two PMCs, Nighthawk and Haven, fight for control over a continent. Nighthawk’s
-                        Lieutenant J-12 has been undercover in Haven for 13 years, waiting for the right moment to
-                        strike back after Haven killed his family. Now, J-12 has been authorized for independent
-                        work and begins Nighthawk’s sabotage mission against Haven’s secret Superweapon.
-                    </p>
-
-                    <div class="project-buttons">
-                        <a href="" class="btn" target="_blank">Download on itch.io</a>
-                        <a href="portfolio.html" class="btn btn-outline">Back to Portfolio</a>
-                    </div>
-                </div>
-
-                <div class="project-details">
-                    <div class="project-detail-item">
-                        <div class="detail-label">My Role</div>
-                        <div class="detail-value">Systems Programmer</div>
-                    </div>
-
-                    <div class="project-detail-item">
-                        <div class="detail-label">Project Duration</div>
-                        <div class="detail-value">Aug 2025 - May 2026</div>
-                    </div>
-
-                    <div class="project-detail-item">
-                        <div class="detail-label">Genre</div>
-                        <div class="detail-value">Action Mech Shooter</div>
-                    </div>
-
-                    <div class="project-detail-item">
-                        <div class="detail-label">Platform</div>
-                        <div class="detail-value">PC</div>
-                    </div>
-
-                    <div class="project-detail-item">
-                        <div class="detail-label">Engine</div>
-                        <div class="detail-value">Unreal Engine 5</div>
-                    </div>
-
-                    <div class="project-detail-item">
-                        <div class="detail-label">Team Size</div>
-                        <div class="detail-value">15 people</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="wrap case-section overview" aria-label="Overview and contributions">
+      <div class="prose">
+        <h2>Overview</h2>
+            <p>Two PMCs, Nighthawk and Haven, fight for control over a continent. Nighthawk’s Lieutenant J-12 has been undercover in Haven for 13 years, waiting for the right moment to strike back after Haven killed his family. Now, J-12 has been authorized for independent work and begins Nighthawk’s sabotage mission against Haven’s secret Superweapon.</p>
+            <p>S.O.R.N. is a third-person action mech shooter developed by a team of 15 students at UCF over an academic year. It is built in Unreal Engine 5 around mech combat and customization, narrative exploration and AI-driven enemy encounters, with combat and upgrades running on Unreal’s Gameplay Ability System.</p>
+      </div>
+      <div>
+        <h2>My contributions</h2>
+        <ul class="contrib">
+            <li><strong>Mech customization.</strong> Data-asset-driven parts that swap meshes, Anim Blueprints, VFX and stat GameplayEffects at runtime across 15 interchangeable parts, with loadouts saved between levels.</li>
+            <li><strong>Per-part color customization.</strong> A master material with mask-driven primary and secondary colors, dynamic material instances and a color-picker UI.</li>
+            <li><strong>Weapons.</strong> Joined after prototyping and built 4 of the 6 weapons (shotgun, railgun, charge pistol with a timed-release bonus, and a laser with charge-up, decay and overheat) on a charge / scaling-charge layer.</li>
+            <li><strong>UI.</strong> The hub shop and equip menus, and the lock-on and weapon-charge HUD.</li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Media Section with Gallery -->
-    <section class="media-section">
-        <div class="container">
-            <div id="projectGallery" class="gallery-container" data-gallery="project">
-                <!-- Gallery will be automatically initialized here -->
+    <section class="wrap case-section" aria-labelledby="systems-h">
+      <h2 id="systems-h">Systems</h2>
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Mech part swapping</h3>
+              <p>Each of the 15 parts is a data asset holding its skeletal mesh, Anim Blueprint, engine VFX and the GameplayEffect for its stats. Swapping a part removes the old part’s active effect handle, applies the new one through the Ability System Component, then updates the mesh, animation and effects for that slot.</p>
+            <div class="system__media">
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/part-change.jpg" data-src="Videos/SORN/PartChange.webm"></video>
+              </div>
+              <noscript><a href="Videos/SORN/PartChange.webm">Watch the clip (webm)</a></noscript>
+              <figcaption><b>Part change.</b> Swapping mech parts at runtime.</figcaption>
+            </figure>
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/weapon-change.jpg" data-src="Videos/SORN/WeaponChange.webm"></video>
+              </div>
+              <noscript><a href="Videos/SORN/WeaponChange.webm">Watch the clip (webm)</a></noscript>
+              <figcaption><b>Weapon change.</b> Swapping arm weapons in the customization screen.</figcaption>
+            </figure>
             </div>
-        </div>
-    </section>
-
-    <!-- Project Overview -->
-    <section class="project-overview">
-        <div class="container">
-            <h2 class="section_title">Project <span>Overview</span></h2>
-
-            <div class="overview-grid">
-                <div>
-                    <div class="overview-section">
-                        <h3>Development Context</h3>
-                        <p>
-                            S.O.R.N. is a third-person action mech shooter developed by a team of 15 students at UCF
-                            over the course of an academic year.
-                            The game is built in Unreal Engine 5 and features a variety of gameplay pillars including
-                            mech combat and customizaion, narrative exploration,
-                            and AI-driven enemy encounters.
-                        </p>
-                        <br />
-                        <p>
-                            The game features a complex combat and upgrade system using Unreal's Gameplay Ability
-                            System. Players can customize their mech with
-                            different weapons, abilities, and loadouts to suit their playstyle. It also features
-                            cooperative multiplayer, allowing players to team up
-                            together against challenging AI enemies and bosses.
-                        </p>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="overview-section">
-                        <h3>My Contributions</h3>
-                        <ul class="contribution-list">
-                            <li>Implemented a complex customization system for mechs using Unreal's Gameplay Ability
-                                System which allows players to modify their mech's parts and weapons.</li>
-                            <li>Implemented several weapons with unique properties and behaviors.</li>
-                        </ul>
-                    </div>
-                </div>
             </div>
-        </div>
-    </section>
-
-    <section class="project-overview">
-        <div class="container">
-            <h2 class="section_title">Systems <span>&amp; Implementation</span></h2>
-            <div>
-                <div class="systems-accordion">
-                    <details class="system-card">
-                        <summary>Mech Part Switching</summary>
-                        <div class="system-body">
-                            <p>
-                                Player mechs are highly customizable with different parts including arms, legs, and
-                                torsos. Each part provides different stats
-                                which are then applied to the player using Unreal's Gameplay Ability System. The system
-                                uses data assets for each part which holds the
-                                gameplay effect to be applied to the player, as well as the corresponding skeletal
-                                meshes and effects.
-                            </p>
-                            <br />
-                            <h5>Weapon Switching</h5>
-                            <iframe width="1050" height="700" src="Videos/SORN/WeaponChange.webm" title="WeaponChange"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <br />
-                            <br />
-                            <h5>In MechCharacter.cpp</h5>
-                            <div aria-label="Code snippet" class="code-snippet">
-                                <pre><code>void AMechCharacter::ChangeMechPart(EMechBodyPart MechPart, UDA_MechPartData* PartData)
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-1-tab" aria-controls="code-1" aria-selected="true">MechCharacter.cpp</button>
+                <button class="code__tab" type="button" role="tab" id="code-2-tab" aria-controls="code-2" aria-selected="false" tabindex="-1">Leg switching (Blueprint)</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C++</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-1" data-lang="C++" role="tabpanel" aria-labelledby="code-1-tab">
+              <pre tabindex="0" aria-label="MechCharacter.cpp code"><code class="language-cpp">void AMechCharacter::ChangeMechPart(EMechBodyPart MechPart, UDA_MechPartData* PartData)
 {
-	HandleMechPartGameplayEffect(MechPart, PartData);
-	UpdateMechPartVisuals(MechPart, PartData);
+    HandleMechPartGameplayEffect(MechPart, PartData);
+    UpdateMechPartVisuals(MechPart, PartData);
 }
 
 void AMechCharacter::HandleMechPartGameplayEffect(EMechBodyPart MechPart, UDA_MechPartData* PartData)
 {
-	// Removes current effect for part if it exists
-	if (ActivePartEffectHandles.Contains(MechPart))
-	{
-		FActiveGameplayEffectHandle Handle = ActivePartEffectHandles[MechPart];
+    // Removes current effect for part if it exists
+    if (ActivePartEffectHandles.Contains(MechPart))
+    {
+        FActiveGameplayEffectHandle Handle = ActivePartEffectHandles[MechPart];
 
-		if (Handle.IsValid())
-		{
-			SORNAbilitySystemComponent->RemoveActiveGameplayEffect(Handle);
-		}
+        if (Handle.IsValid())
+        {
+            SORNAbilitySystemComponent-&gt;RemoveActiveGameplayEffect(Handle);
+        }
 
-		ActivePartEffectHandles.Remove(MechPart);
-	}
+        ActivePartEffectHandles.Remove(MechPart);
+    }
 
-	// Apply the new gameplay effect
-	if (PartData && PartData->GameplayEffect)
-	{
-		FActiveGameplayEffectHandle NewHandle = SORNAbilitySystemComponent->ApplyGameplayEffectByClass(PartData->GameplayEffect);
+    // Apply the new gameplay effect
+    if (PartData &amp;&amp; PartData-&gt;GameplayEffect)
+    {
+        FActiveGameplayEffectHandle NewHandle = SORNAbilitySystemComponent-&gt;ApplyGameplayEffectByClass(PartData-&gt;GameplayEffect);
 
-		if (NewHandle.IsValid())
-		{
-			ActivePartEffectHandles.Add(MechPart, NewHandle);
-		}
-	}
+        if (NewHandle.IsValid())
+        {
+            ActivePartEffectHandles.Add(MechPart, NewHandle);
+        }
+    }
 }
 
 void AMechCharacter::UpdateMechPartVisuals(EMechBodyPart MechPart, UDA_MechPartData* PartData)
 {
-	// Update part data reference
-	switch (MechPart)
-	{
-	case EMechBodyPart::EMBP_Legs:
-		{
-			LegsPartData = PartData;
-			GetMesh()->SetSkeletalMesh(LegsPartData->Mesh);
-			GetMesh()->SetAnimInstanceClass(LegsPartData->AnimBP);
-			AttachEngineEffectsToSockets(GetMesh(), LegsPartData->EngineAttachPoints, LegsPartData->EngineEffect);
-			break;
-		}
-	case EMechBodyPart::EMBP_UpperBody:
-		{
-			UpperBodyData = PartData;
-			UpperBodyMeshComponent->SetSkeletalMesh(UpperBodyData->Mesh);
-			UpperBodyMeshComponent->SetAnimInstanceClass(UpperBodyData->AnimBP);
-			AttachEngineEffectsToSockets(UpperBodyMeshComponent, UpperBodyData->EngineAttachPoints, UpperBodyData->EngineEffect);
-			break;
-		}
-	case EMechBodyPart::EMBP_LeftArm:
-		{
-			LeftArmPartData = PartData;
-			LeftArmMeshComponent->SetSkeletalMesh(LeftArmPartData->Mesh);
-			LeftArmMeshComponent->SetAnimInstanceClass(LeftArmPartData->AnimBP);
-			AttachEngineEffectsToSockets(LeftArmMeshComponent, LeftArmPartData->EngineAttachPoints, LeftArmPartData->EngineEffect);
-			break;
-		}
-	case EMechBodyPart::EMBP_RightArm:
-		{
-			RightArmPartData = PartData;
-			RightArmMeshComponent->SetSkeletalMesh(RightArmPartData->Mesh);
-			RightArmMeshComponent->SetAnimInstanceClass(RightArmPartData->AnimBP);
-			AttachEngineEffectsToSockets(RightArmMeshComponent, RightArmPartData->EngineAttachPoints, RightArmPartData->EngineEffect);
-			break;
-		}
-	default:
-		return;
-	}
+    // Update part data reference
+    switch (MechPart)
+    {
+    case EMechBodyPart::EMBP_Legs:
+        {
+            LegsPartData = PartData;
+            GetMesh()-&gt;SetSkeletalMesh(LegsPartData-&gt;Mesh);
+            GetMesh()-&gt;SetAnimInstanceClass(LegsPartData-&gt;AnimBP);
+            AttachEngineEffectsToSockets(GetMesh(), LegsPartData-&gt;EngineAttachPoints, LegsPartData-&gt;EngineEffect);
+            break;
+        }
+    case EMechBodyPart::EMBP_UpperBody:
+        {
+            UpperBodyData = PartData;
+            UpperBodyMeshComponent-&gt;SetSkeletalMesh(UpperBodyData-&gt;Mesh);
+            UpperBodyMeshComponent-&gt;SetAnimInstanceClass(UpperBodyData-&gt;AnimBP);
+            AttachEngineEffectsToSockets(UpperBodyMeshComponent, UpperBodyData-&gt;EngineAttachPoints, UpperBodyData-&gt;EngineEffect);
+            break;
+        }
+    case EMechBodyPart::EMBP_LeftArm:
+        {
+            LeftArmPartData = PartData;
+            LeftArmMeshComponent-&gt;SetSkeletalMesh(LeftArmPartData-&gt;Mesh);
+            LeftArmMeshComponent-&gt;SetAnimInstanceClass(LeftArmPartData-&gt;AnimBP);
+            AttachEngineEffectsToSockets(LeftArmMeshComponent, LeftArmPartData-&gt;EngineAttachPoints, LeftArmPartData-&gt;EngineEffect);
+            break;
+        }
+    case EMechBodyPart::EMBP_RightArm:
+        {
+            RightArmPartData = PartData;
+            RightArmMeshComponent-&gt;SetSkeletalMesh(RightArmPartData-&gt;Mesh);
+            RightArmMeshComponent-&gt;SetAnimInstanceClass(RightArmPartData-&gt;AnimBP);
+            AttachEngineEffectsToSockets(RightArmMeshComponent, RightArmPartData-&gt;EngineAttachPoints, RightArmPartData-&gt;EngineEffect);
+            break;
+        }
+    default:
+        return;
+    }
 }</code></pre>
-                            </div>
-                            <br />
-                            <h5>Customization UI blueprint which handles leg part switching</h5>
-                            <div aria-label="Code snippet" class="code-snippet">
-                                <iframe width="1050" height="700" src="https://blueprintue.com/render/qzfwtbx0/"
-                                    scrolling="no" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <details class="system-card">
-                        <summary>Color Customization</summary>
-                        <div class="system-body">
-                            <p>
-                                In addition to part switching, players can also customize the colors of their mech.
-                                There is a master material which has parameters for
-                                a texture mask, a primary color, and a secondary color. There is then a series of lerp
-                                and multiply nodes which blend the colors
-                                based on the texture mask. Players can select their colors using a color picker UI, and
-                                the selected colors are then applied
-                                to the material parameters using a dynamic material instance.
-                            </p>
-                            <br />
-                            <h5>Color Customization</h5>
-                            <iframe width="1050" height="700" src="Videos/SORN/Color Customization.webm"
-                                title="ColorCustomization" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <br />
-                            <br />
-                            <h5>Mech Master Material Blueprint</h5>
-                            <div aria-label="Code snippet" class="code-snippet">
-                                <iframe width="1050" height="700" src="https://blueprintue.com/render/wa-woxm6/"
-                                    scrolling="no" allowfullscreen></iframe>
-                            </div>
-                            <br />
-                            <h5>Color Customization Blueprint for legs</h5>
-                            <div aria-label="Code snippet" class="code-snippet">
-                                <iframe width="1050" height="700" src="https://blueprintue.com/render/_56ezz0f/"
-                                    scrolling="no" allowfullscreen></iframe>
-                            </div>
-                        </div>
-                    </details>
-                    <details class="system-card">
-                        <summary>Weapons</summary>
-                        <div class="system-body">
-                            <p>
-                                Mechs can equip different weapons on their arms which are then used in combat. Each
-                                weapon has its own unique behavior
-                                and properties, and they are implemented using Unreal's Gameplay Ability System. There
-                                is a base weapon class which
-                                is used for standard weapons, such as the minigun and shotgun. A charged weapon class
-                                inherits this class and is used for
-                                the railgun and charge pistol. The final weapon class is the beam weapon which shoots a
-                                laset that deals consistent tick damage.
-                            </p>
-                            <br />
-                            <h5>Shotgun</h5>
-                            <iframe width="1050" height="700" src="Videos/SORN/Shotgun.mp4" title="Shotgun"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <br />
-                            <br />
-                            <h5>Charge Pistol</h5>
-                            <p>The charge pistol has a charging bonus where the damage scales with the charge time.
-                                Additionally, if players release the fire button
-                                within a short window, it deals additional damage.
-                            </p>
-                            <iframe width="1050" height="700" src="Videos/SORN/Pistol and Scaling Damage.webm"
-                                title="Charge Pistol" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <br />
-                            <br />
-                            <h5>Railgun</h5>
-                            <iframe width="1050" height="700" src="Videos/SORN/Railgun.webm" title="Railgun"
-                                frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <br />
-                            <br />
-                            <h5>Beam</h5>
-                            <iframe width="1050" height="700" src="Videos/SORN/Laser.mp4" title="Beam" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                            <br />
-                        </div>
-                    </details>
-                </div>
             </div>
-        </div>
+            <div class="code__panel" id="code-2" data-lang="Blueprint" role="tabpanel" aria-labelledby="code-2-tab" hidden>
+              <div class="code__embed"><iframe src="https://blueprintue.com/render/qzfwtbx0/" title="Customization UI Blueprint that handles leg part switching" loading="lazy" scrolling="no"></iframe></div>
+              <p class="code__embed-note">Customization UI Blueprint that handles leg part switching. <a href="https://blueprintue.com/blueprint/qzfwtbx0/">Open on blueprintUE</a></p>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Per-part color customization</h3>
+              <p>A master material takes a texture mask plus primary and secondary color parameters, and blends them with lerp and multiply nodes. Players pick colors in a color-picker UI, and the choice is written to each part’s dynamic material instance.</p>
+            <div class="system__media">
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/color-customization.jpg" data-src="Videos/SORN/Color Customization.webm"></video>
+              </div>
+              <noscript><a href="Videos/SORN/Color Customization.webm">Watch the clip (webm)</a></noscript>
+              <figcaption><b>Color customization.</b> Primary and secondary colors applied per part.</figcaption>
+            </figure>
+            </div>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-3-tab" aria-controls="code-3" aria-selected="true">Master material</button>
+                <button class="code__tab" type="button" role="tab" id="code-4-tab" aria-controls="code-4" aria-selected="false" tabindex="-1">Leg colors</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">Blueprint</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-3" data-lang="Blueprint" role="tabpanel" aria-labelledby="code-3-tab">
+              <div class="code__embed"><iframe src="https://blueprintue.com/render/wa-woxm6/" title="Mech master material Blueprint" loading="lazy" scrolling="no"></iframe></div>
+              <p class="code__embed-note">Mech master material. <a href="https://blueprintue.com/blueprint/wa-woxm6/">Open on blueprintUE</a></p>
+            </div>
+            <div class="code__panel" id="code-4" data-lang="Blueprint" role="tabpanel" aria-labelledby="code-4-tab" hidden>
+              <div class="code__embed"><iframe src="https://blueprintue.com/render/_56ezz0f/" title="Color customization Blueprint for the legs" loading="lazy" scrolling="no"></iframe></div>
+              <p class="code__embed-note">Color customization Blueprint for the legs. <a href="https://blueprintue.com/blueprint/_56ezz0f/">Open on blueprintUE</a></p>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system system--wide">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Weapons on a charge layer</h3>
+              <p>Weapons run on the Gameplay Ability System. A base weapon class covers standard weapons such as the minigun and shotgun; a charge layer on top of it adds charge and scaling-charge behavior for the railgun and charge pistol. The laser is a beam weapon that deals steady tick damage, with charge-up, decay and overheat.</p>
+              <p>The charge pistol’s damage scales with charge time, and releasing the trigger inside a short window adds bonus damage.</p>
+            <div class="system__media system__media--grid">
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/shotgun.jpg" data-src="Videos/SORN/Shotgun.mp4"></video>
+              </div>
+              <noscript><a href="Videos/SORN/Shotgun.mp4">Watch the clip (mp4)</a></noscript>
+              <figcaption><b>Shotgun</b></figcaption>
+            </figure>
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/charge-pistol.jpg" data-src="Videos/SORN/Pistol and Scaling Damage.webm"></video>
+              </div>
+              <noscript><a href="Videos/SORN/Pistol and Scaling Damage.webm">Watch the clip (webm)</a></noscript>
+              <figcaption><b>Charge pistol.</b> Scaling damage and the timed-release bonus.</figcaption>
+            </figure>
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/railgun.jpg" data-src="Videos/SORN/Railgun.webm"></video>
+              </div>
+              <noscript><a href="Videos/SORN/Railgun.webm">Watch the clip (webm)</a></noscript>
+              <figcaption><b>Railgun</b></figcaption>
+            </figure>
+            <figure class="media">
+              <div class="frame">
+                <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="Images/SORN/posters/laser.jpg" data-src="Videos/SORN/Laser.mp4"></video>
+              </div>
+              <noscript><a href="Videos/SORN/Laser.mp4">Watch the clip (mp4)</a></noscript>
+              <figcaption><b>Laser.</b> Charge-up, decay and overheat.</figcaption>
+            </figure>
+            </div>
+            </div>
+          </div>
+        </article>
+    </section>
+    <section class="wrap case-section" aria-labelledby="shots-h">
+      <h2 id="shots-h">Screenshots</h2>
+      <ul class="shots" tabindex="0" aria-label="Screenshots, scrolls sideways">
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/SORN/Hub.png" alt="Hub menu" width="1305" height="871" loading="lazy" decoding="async"></div>
+              <figcaption>Hub menu</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/SORN/Customization.png" alt="Customization screen" width="1291" height="863" loading="lazy" decoding="async"></div>
+              <figcaption>Customization screen</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/SORN/ss1.png" alt="Gameplay" width="1295" height="861" loading="lazy" decoding="async"></div>
+              <figcaption>Gameplay</figcaption>
+            </figure>
+          </li>
+      </ul>
     </section>
 
-    <section class="project-overview">
-        <div class="container">
-        </div>
-    </section>
+    <nav class="wrap pager" aria-label="More projects">
+      <a href="interactivenovel.html" rel="prev"><span><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Previous</span><strong>Interactive Novel</strong></a>
+      <a class="pager__next" href="bitsnake.html" rel="next"><span>Next<svg class="icon icon--fwd" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><strong>Bit Snake</strong></a>
+    </nav>
+  </main>
 
-
-    <script src="Scripts/app.js"></script>
-    <script src="Scripts/gallery.js"></script>
-    <script>
-        // Example gallery data
-        const projectGalleryData = [
-            {
-                type: "image",
-                src: "Images/SORN/Hub.png",
-                thumbnail: "Images/SORN/Hub.png",
-                title: "Hub Screen",
-            },
-            {
-                type: "image",
-                src: "Images/SORN/Customization.png",
-                thumbnail: "Images/SORN/Customization.png",
-                title: "Customization Screen",
-            },
-            {
-                type: "image",
-                src: "Images/SORN/ss1.png",
-                thumbnail: "Images/SORN/ss1.png",
-                title: "Gameplay",
-            },
-        ];
-
-        document.addEventListener("DOMContentLoaded", function () {
-            const gallery = new MediaGallery("projectGallery", projectGalleryData);
-            console.log("Gallery initialized:", gallery);
-        });
-    </script>
-  <footer>
-    <div class="footer_content">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/kaue-king-13a681304" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="https://github.com/kingkaue" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-      </div>
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
-
 </html>

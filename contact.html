@@ -1,124 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaue King - Gameplay Programmer Portfolio</title>
-  <link rel="stylesheet" href="Styles/stylesheet.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="Contact Kaue King, gameplay programmer in Orlando, FL, by email or LinkedIn.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="Contact — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="Contact Kaue King, gameplay programmer in Orlando, FL, by email or LinkedIn.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/SORN/SORNCover.PNG">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
 </head>
-
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="navbar_container">
-      <a href="/" id="navbar_logo">
-        <img src="Images/logo.png" alt="Kaue King Logo" class="logo-image" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
       </a>
-      <div class="navbar_toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-      <ul class="navbar_menu">
-        <li class="navbar_item">
-          <a href="index.html" class="navbar_links">Home</a>
-        </li>
-        <li class="navbar_item">
-          <a href="resume.html" class="navbar_links">Resume</a>
-        </li>
-      </ul>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <div class="page-hero">
-    <div class="hero_content">
+  <main id="main">
+    <header class="wrap page-head">
       <h1>Contact</h1>
-      <p>Get in touch to discuss potential collaborations or opportunities</p>
-    </div>
-  </div>
+      <p>Hiring for a gameplay role, or want to talk about one of these projects? Email is the fastest way to reach me.</p>
+    </header>
+    <div class="wrap contact">
+      <div class="contact__card">
+        <div class="frame contact__photo"><img src="Images/self.jpg" alt="Portrait of Kaue King" width="596" height="685" decoding="async"></div>
+        <ul class="contact__list">
+          <li><span class="label">Email</span><span class="inline-copy"><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a><button type="button" data-copy="kaueking@gmail.com">Copy</button></span></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">linkedin.com/in/kaue-king-13a681304</a></li>
+          <li><span class="label">GitHub</span><a href="https://github.com/kingkaue" rel="me">github.com/kingkaue</a></li>
+          <li><span class="label">Location</span><span>Orlando, FL</span></li>
+        </ul>
+      </div>
 
-  <div class="page-content">
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact_content">
-          <div class="contact_info">
-            <div class="contact_item">
-              <div class="contact_icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <div>
-                <h3>Location</h3>
-                <p>Orlando, FL</p>
-              </div>
-            </div>
-            <div class="contact_item">
-              <div class="contact_icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <div>
-                <h3>Email</h3>
-                <p>kaueking@gmail.com</p>
-              </div>
-            </div>
-            <div class="contact_item">
-              <div class="contact_icon">
-                <i class="fas fa-globe"></i>
-              </div>
-              <div>
-                <h3>LinkedIn</h3>
-                <p>www.linkedin.com</p>
-              </div>
-            </div>
+      <form class="form" data-mailto-form data-to="kaueking@gmail.com" action="mailto:kaueking@gmail.com" method="post" enctype="text/plain">
+        <h2>Send a message</h2>
+        <p class="form__intro">This opens your email app with the message filled in, ready to send.</p>
+        <div class="form__row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="field__error" id="name-error">Enter your name.</p>
           </div>
-          <form class="contact_form">
-            <div class="form_group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" class="form_control" required>
-            </div>
-            <br>
-            <div class="form_group">
-              <label for="email">Your Email</label>
-              <input type="email" id="email" class="form_control" required>
-            </div>
-            <br>
-            <div class="form_group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" class="form_control" required>
-            </div>
-            <br>
-            <div class="form_group">
-              <label for="message">Your Message</label>
-              <textarea id="message" class="form_control" required></textarea>
-            </div>
-            <br>
-            <button type="submit" class="btn">Send Message</button>
-          </form>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="field__error" id="email-error">Enter an email address like name@studio.com.</p>
+          </div>
         </div>
-      </div>
-    </section>
-  </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" required aria-describedby="subject-error">
+          <p class="field__error" id="subject-error">Add a subject so the email is easy to find.</p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+          <p class="field__error" id="message-error">Write a message before sending.</p>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--solid" type="submit"><svg class="icon icon--mail" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Open in email app</button>
+          <span class="form__hint">Or write to <a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a> directly.</span>
+        </div>
+      </form>
+    </div>
+  </main>
 
-  <footer>
-    <div class="footer_content">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/kaue-king-13a681304" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="https://github.com/kingkaue" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-      </div>
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
-<script src="Scripts/app.js"></script>
-
 </html>

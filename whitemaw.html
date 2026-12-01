@@ -1,574 +1,622 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>White Maw</title>
-  <link href="Styles/stylesheet.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --project-bg-image: url("../Images/White Maw/whiteMawLogo.png");
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>White Maw — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="White Maw case study: a sound-based survival horror game in Unity. A 6-state yeti AI on the NavMesh driven by an event-based noise system.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="White Maw — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="White Maw case study: a sound-based survival horror game in Unity. A 6-state yeti AI on the NavMesh driven by an event-based noise system.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/White%20Maw/whiteMawLogo.png">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
 </head>
-
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="navbar_container">
-      <a href="index.html" id="navbar_logo">
-        <img alt="Kaue King Logo" class="logo-image" src="Images/logo.png" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
       </a>
-      <div class="navbar_toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-      <ul class="navbar_menu">
-        <li class="navbar_item">
-          <a class="navbar_links" href="index.html">Home</a>
-        </li>
-        <li class="navbar_item">
-          <a class="navbar_links" href="resume.html">Resume</a>
-        </li>
-      </ul>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html" class="is-active">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- Project Header -->
-  <section class="project-header">
-    <div class="container">
+  <main id="main">
+    <div class="wrap crumb"><a class="text-link" href="index.html"><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All projects</a></div>
+
+    <header class="wrap case-head">
       <h1>White Maw</h1>
-      <div class="project-info-grid">
-        <div>
-          <div class="header-video">
-            <div class="video-container">
-              <iframe
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen="" frameborder="0" height="315" referrerpolicy="strict-origin-when-cross-origin"
-                src="https://www.youtube.com/embed/nuTZE-v9smI?si=PLMlqb0ThqdaYCBn" title="YouTube video player"
-                width="560"></iframe>
-            </div>
-          </div>
-          <br />
-          <h3>Game Overview</h3>
-          <p>
-            A camper is left isolated in the Yukon wilderness as night falls
-            and a creature stalks the camp, drawn in by any noise. The camper
-            must silently manage a dying fire, a limited flashlight, and
-            hunger in order to survive until dawn.
-          </p>
-          <div class="project-buttons">
-            <a class="btn" href="https://frogsonalog.itch.io/white-maw" target="_blank">
-              Download on itch.io
-            </a>
-            <a class="btn btn-outline" href="portfolio.html">
-              Back to Portfolio
-            </a>
-          </div>
-        </div>
-        <div class="project-details">
-          <div class="project-detail-item">
-            <div class="detail-label">My Role</div>
-            <div class="detail-value">Gameplay Programmer</div>
-          </div>
-          <div class="project-detail-item">
-            <div class="detail-label">Project Duration</div>
-            <div class="detail-value">Nov 2025 - Nov 2025</div>
-          </div>
-          <div class="project-detail-item">
-            <div class="detail-label">Genre</div>
-            <div class="detail-value">3D Survival Horror</div>
-          </div>
-          <div class="project-detail-item">
-            <div class="detail-label">Platform</div>
-            <div class="detail-value">PC</div>
-          </div>
-          <div class="project-detail-item">
-            <div class="detail-label">Engine</div>
-            <div class="detail-value">Unity</div>
-          </div>
-          <div class="project-detail-item">
-            <div class="detail-label">Team Size</div>
-            <div class="detail-value">4 people</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      <p class="case-head__lede">A first-person, sound-based survival horror game made by a 4-person team in Unity for a UCF student showcase. I built the creature AI, the noise system it listens to, and the heat survival loop.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Gameplay Programmer<small>Frogs on a Log</small></dd></div>
+        <div><dt>Team</dt><dd>4-person team<small>3 programmers</small></dd></div>
+        <div><dt>Engine</dt><dd>Unity<small>C#</small></dd></div>
+        <div><dt>Duration</dt><dd>Nov 2025</dd></div>
+        <div><dt>Platform / status</dt><dd>PC<small>Released on itch.io; built for a UCF student showcase</small></dd></div>
+        <div><dt>Links</dt><dd class="facts__links"><a href="https://frogsonalog.itch.io/white-maw">itch.io<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a><a href="https://www.youtube.com/watch?v=PFV8vgW8B8A">YouTube feature<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></dd></div>
+      </dl>
+    </header>
 
-  <!-- Media Section with Gallery -->
-  <section class="media-section">
-    <div class="container">
-      <!-- Single gallery container -->
-      <div class="gallery-container" data-gallery="whitemaw" id="whitemawGallery">
-        <!-- Gallery will be automatically initialized here -->
-      </div>
-    </div>
-  </section>
-  <!-- Project Overview Section -->
-  <section class="project-overview">
-    <div class="container">
-      <h2 class="section_title">Project <span>Overview</span></h2>
-      <div class="overview-grid">
-        <div>
-          <div class="overview-section">
-            <h3>Development Context</h3>
-            <p>
-              <i>White Maw</i> is a first-person survival horror game where
-              players play as a camper left alone in the snowy Yukon
-              wilderness. Players must survive the night by managing a
-              campfire to keep warm and scavanging for food left by other
-              campers, all while staying quiet to not attract the creature.
-            </p>
-          </div>
-        </div>
-        <div>
-          <div class="overview-section">
-            <h3>My Contributions</h3>
-            <ul class="contribution-list">
-              <li>
-                Designed a dynamic behavior tree for the creature that adapts
-                to the noises that players make when moving and interacting
-                with objects.
-              </li>
-              <li>
-                Implemented sound management system which keeps track of the
-                player's noise levels and updates the creature's behaviors
-                accordingly
-              </li>
-              <li>
-                Implemented audio management system which properly plays audio
-                sfx at appropriate times
-              </li>
-              <li>
-                Implemented the campfire and player heat system interactions
-              </li>
-            </ul>
-          </div>
+    <figure class="wrap hero-media">
+      <div class="frame">
+        <div class="yt" data-yt="nuTZE-v9smI" data-title="White Maw demo">
+          <button class="yt__button" type="button" aria-label="Play video: White Maw demo (loads YouTube)">
+            <img src="https://i.ytimg.com/vi/nuTZE-v9smI/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async">
+            <span class="yt__play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/></svg>Play demo video</span>
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+      <figcaption>White Maw demo, on YouTube. Loads from youtube-nocookie.com when you press play.</figcaption>
+    </figure>
 
-  <section class="project-overview">
-    <div class="container">
-      <h2 class="section_title">Systems <span>&amp; Implementation</span></h2>
+    <section class="wrap case-section overview" aria-label="Overview and contributions">
+      <div class="prose">
+        <h2>Overview</h2>
+            <p>A camper is left isolated in the Yukon wilderness as night falls and a creature stalks the camp, drawn in by any noise. The camper must silently manage a dying fire, a limited flashlight and hunger to survive until dawn.</p>
+            <p>Players keep warm by managing a campfire and scavenging for food left by other campers, all while staying quiet so they don’t attract the creature.</p>
+      </div>
       <div>
-        <div class="systems-accordion">
-          <details class="system-card">
-            <summary>Sound Management</summary>
-            <div class="system-body">
+        <h2>My contributions</h2>
+        <ul class="contrib">
+            <li><strong>Yeti AI.</strong> A 6-state finite state machine on Unity’s NavMesh that reacts to the noise the player makes moving and interacting with objects.</li>
+            <li><strong>Noise system.</strong> An event-driven SoundManager that tracks and decays the player’s noise level and broadcasts changes to the yeti.</li>
+            <li><strong>Heat survival loop.</strong> The player heat system and campfire interactions; stoking the fire keeps you alive and also makes noise.</li>
+            <li><strong>Audio manager</strong> that plays SFX at the right moments.</li>
+        </ul>
+      </div>
+    </section>
 
-              <p>The different tasks that players do generate different noise levels, which are tracked and decayed over
-                time, and change the yeti's behaviours.
-                These levels are tracked within a SoundManager script, which broadcasts the changes to the creature's
-                behavior tree and updates its current state.
-              </p>
-              <br />
-              <h5>In SoundManager.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>public void AddNoise(float amount)
-    {
-        currentNoiseLevel = Mathf.Min(maxNoiseLevel, currentNoiseLevel + amount);
-        OnNoiseLevelChanged?.Invoke(currentNoiseLevel);
-        previousNoiseLevel = currentNoiseLevel;
-        //Debug.Log($"Noise increased by {amount}. Current level: {currentNoiseLevel}");
-    }
-</code></pre>
-              </div>
-              <br />
+    <section class="wrap case-section" aria-labelledby="feature-h">
+      <h2 id="feature-h">Featured on YouTube</h2>
+      <figure class="media" style="max-width: 48rem">
+        <div class="frame">
+          <div class="yt" data-yt="PFV8vgW8B8A" data-title="4 Short Horrorgames #8 by Toffis Playground">
+            <button class="yt__button" type="button" aria-label="Play video: 4 Short Horrorgames #8 by Toffis Playground (loads YouTube)">
+              <img src="https://i.ytimg.com/vi/PFV8vgW8B8A/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt__play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.4-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z"/></svg>Play video</span>
+            </button>
+          </div>
+        </div>
+        <figcaption>White Maw was played in “4 Short Horrorgames #8” by <a href="https://www.youtube.com/watch?v=PFV8vgW8B8A">Toffis Playground</a> on YouTube. Loads from youtube-nocookie.com when you press play.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap case-section" aria-labelledby="systems-h">
+      <h2 id="systems-h">Systems</h2>
+        <article class="system" id="yeti-ai">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Yeti AI: a 6-state finite state machine</h3>
+              <p>The yeti is a finite state machine on the NavMesh. <code>Update</code> dispatches to one behavior per state, noise events push it from patrol toward the hunt, and <code>ChangeState</code> sets speed and stopping for each state in one place.</p>
+              <ul class="states">
+                <li><b>Patrol</b><span>Circles the campsite on the NavMesh, out of sight.</span></li>
+                <li><b>Investigate</b><span>Noise above 30: moves along the circle to the point nearest the player.</span></li>
+                <li><b>Stalk</b><span>Player close and noisy: stops, faces them and starts a timer.</span></li>
+                <li><b>Hunt</b><span>Timer ends in range, or noise passes the hunt threshold: chases the player.</span></li>
+                <li><b>Attack</b><span>Reaches the player: game over.</span></li>
+                <li><b>Wait at tent</b><span>Player made it to the tent: waits outside while they play a quick-time event.</span></li>
+              </ul>
             </div>
-          </details>
-          <details class="system-card">
-            <summary>Yeti Behavior</summary>
-            <div class="system-body">
-
-              <p>The yeti's behavior is made up of 6 different states:</p>
-              <br />
-              <h4>Patrolling</h4>
-              <p>The yeti's initial state where it simply moves around the campsite in a circular path.</p>
-              <br />
-              <h5>In YetiAI.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>void PatrolBehavior()
-    {
-        if (yetiModel.activeSelf)
-        {
-            yetiModel.SetActive(false);
-        }
-        // Check if reached current patrol point
-        if (!agent.pathPending &amp;&amp; agent.remainingDistance &lt;= pointReachedDistance)
-        {
-            // Move to next random point on circle
-            currentAngle += Random.Range(15f, 30f);
-            if (currentAngle &gt;= 360f) currentAngle -= 360f;
-            SetDestinationToAngle(currentAngle);
-        }
-
-        // Only play sound if cooldown is complete
-        if (patrolSoundTimer &lt;= 0f)
-        {
-            PlayMovmentInWoodsSFX();
-            patrolSoundCooldown = Random.Range(15, 30);
-            patrolSoundTimer = patrolSoundCooldown; // Reset cooldown
-        }
-    }</code></pre>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-16-tab" aria-controls="code-16" aria-selected="true">States</button>
+                <button class="code__tab" type="button" role="tab" id="code-17-tab" aria-controls="code-17" aria-selected="false" tabindex="-1">Transitions</button>
+                <button class="code__tab" type="button" role="tab" id="code-18-tab" aria-controls="code-18" aria-selected="false" tabindex="-1">Investigate</button>
+                <button class="code__tab" type="button" role="tab" id="code-19-tab" aria-controls="code-19" aria-selected="false" tabindex="-1">Stalk</button>
+                <button class="code__tab" type="button" role="tab" id="code-20-tab" aria-controls="code-20" aria-selected="false" tabindex="-1">Hunt</button>
               </div>
-              <br />
-              <h4>Investigating</h4>
-              <p>When the player's noise level reaches 30, the yeti transitions to the investigation state. In this
-                state,
-                the yeti will move to the point on the circular path closest to the player and perform an investigation.
-                If the player is close to the yeti and making noise, the yeti transitions to the stalking state. If not,
-                the
-                yeti has a .1% chance every frame to transition back to patrolling, or it will stay at it's current
-                position
-                and
-                keep looking at the player.
-              </p>
-              <br />
-              <h5>In YetiAI.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>void InvestigateBehavior()
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-16" data-lang="C#" role="tabpanel" aria-labelledby="code-16-tab">
+              <p class="code__path">YetiAI.cs</p>
+              <pre tabindex="0" aria-label="YetiAI.cs code"><code class="language-csharp">[Header("Yeti States")]
+public YetiState currentState = YetiState.Patrolling;
+public enum YetiState { Patrolling, Investigating, Stalking, Hunting, Attacking, WaitingAtTent }
+
+// ...
+
+void Update()
+{
+    if (Time.timeScale == 0f)
+        return;
+
+    UpdateSoundCooldowns();
+    UpdateAnimator();
+
+    switch (currentState)
     {
-        if (yetiModel.activeSelf)
-        {
-            yetiModel.SetActive(false);
-        }
-        agent.speed = patrolSpeed;
+        case YetiState.Patrolling:
+            PatrolBehavior();
+            break;
+        case YetiState.Investigating:
+            InvestigateBehavior();
+            break;
+        case YetiState.Stalking:
+            StalkingBehavior();
+            break;
+        case YetiState.Hunting:
+            HuntBehavior();
+            break;
+        case YetiState.Attacking:
+            AttackBehavior();
+            break;
+        case YetiState.WaitingAtTent:
+            WaitingAtTentBehavior();
+            break;
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-17" data-lang="C#" role="tabpanel" aria-labelledby="code-17-tab" hidden>
+              <p class="code__path">YetiAI.cs</p>
+              <pre tabindex="0" aria-label="YetiAI.cs code"><code class="language-csharp">void ReactToNoise(float noiseLevel)
+{
+    //Debug.Log($"YetiAI: ReactToNoise called - Noise: {noiseLevel}, State: {currentState}, FleeTimer: {fleeGraceTimer}");
 
-        // Calculate target angle (closest point on circle to player)
-        investigationTargetAngle = GetAngleToPlayer();
-
-        // Calculate the shortest angular distance and direction
-        float angleDiff = Mathf.DeltaAngle(currentAngle, investigationTargetAngle);
-        float absAngleDiff = Mathf.Abs(angleDiff);
-
-        // If close to target angle, start investigation
-        if (absAngleDiff &lt;= 2f) // Within 2 degrees
-        {
-            // Reached the investigation point
-            HandleInvestigationComplete();
-            return;
-        }
-
-        // Move along circle towards target angle
-        float moveDirection = Mathf.Sign(angleDiff);
-        float moveAmount = Mathf.Min(angularSpeed * Time.deltaTime, absAngleDiff);
-
-        currentAngle += moveDirection * moveAmount;
-
-        // Normalize angle
-        if (currentAngle &gt;= 360f) currentAngle -= 360f;
-        if (currentAngle &lt; 0f) currentAngle += 360f;
-
-        // Set new destination along the circle
-        SetDestinationToAngle(currentAngle);
-
-        // Only play sound if cooldown is complete
-        if (investigateSoundTimer &lt;= 0f)
-        {
-            PlayBreathingSFX();
-            investigateSoundCooldown = Random.Range(10, 15);
-            investigateSoundTimer = investigateSoundCooldown; // Reset cooldown
-        }
+    if (fleeGraceTimer &gt; 0 || currentState == YetiState.WaitingAtTent)
+    {
+        Debug.Log($"YetiAI: Ignoring noise - FleeGrace active or WaitingAtTent");
+        return;
     }
 
-    void HandleInvestigationComplete()
+    if (noiseLevel &gt;= noiseThresholdForHunt &amp;&amp; currentState != YetiState.Attacking)
     {
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-        float currentNoise = SoundManager.Instance != null ? SoundManager.Instance.GetCurrentNoiseLevel() : 0f;
-
-        if (distanceToPlayer &lt;= 15f &amp;&amp; currentNoise &gt; noiseThresholdForInvestigation)
-        {
-            // Stalk when player is close and making noise
-            ChangeState(YetiState.Stalking);
-        }
-        else if (Random.Range(0f, 1f) &lt; 0.001f) // .1% chance each frame to return to patrol every frame
-        {
-            ChangeState(YetiState.Patrolling);
-        }
-        else
-        {
-            // Stay at investigation point and face player
-            Vector3 lookDirection = (player.position - transform.position).normalized;
-            lookDirection.y = 0;
-            if (lookDirection != Vector3.zero)
-            {
-                transform.rotation = Quaternion.LookRotation(lookDirection);
-            }
-        }
-    }</code></pre>
-              </div>
-              <br />
-              <h4>Stalking</h4>
-              <p>In the stalking state, a timer begins and if the player is still within a certain range of the yeti by
-                the end of this timer,
-                the yeti will transition to the hunting state. If the yeti is out of this range, the yeti will
-                transition back to investigating.
-                In addition to this, if the noise level is above a certain threshold, the yeti will transition to the
-                hunting state regardless
-                of the timer and position of the player.</p>
-              <br />
-              <h5>In YetiAI.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>void StalkingBehavior()
+        Debug.Log($"YetiAI: Noise {noiseLevel} &gt;= Hunt Threshold {noiseThresholdForHunt} - Starting Hunt!");
+        ChangeState(YetiState.Hunting);
+    }
+    else if (noiseLevel &gt;= noiseThresholdForInvestigation &amp;&amp; currentState == YetiState.Patrolling)
     {
-        if (!yetiModel.activeSelf)
-        {
-            yetiModel.SetActive(true);
-        }
-        // Stop moving and track the stalking timer
-        agent.isStopped = true;
+        Debug.Log($"YetiAI: Noise {noiseLevel} &gt;= Investigation Threshold {noiseThresholdForInvestigation} - Investigating!");
+        ChangeState(YetiState.Investigating);
+    }
+}
 
-        // Always face the player during stalking
+void ChangeState(YetiState newState)
+{
+    if (currentState == YetiState.Hunting &amp;&amp; newState != YetiState.Hunting)
+    {
+        StopRunningSound();
+    }
+
+    currentState = newState;
+    Debug.Log($"Yeti state changed to: {newState}");
+
+    switch (newState)
+    {
+        case YetiState.Patrolling:
+            agent.speed = patrolSpeed;
+            agent.isStopped = false;
+            break;
+
+        case YetiState.Investigating:
+            agent.speed = patrolSpeed;
+            agent.isStopped = false;
+            investigationTargetAngle = GetAngleToPlayer();
+            break;
+
+        case YetiState.Stalking:
+            agent.isStopped = true;
+            stalkTimer = 0f;
+            stalkPosition = transform.position;
+            PlayGrowlSFX();
+            break;
+
+        case YetiState.Hunting:
+            agent.speed = huntSpeed;
+            agent.isStopped = false;
+            break;
+
+        case YetiState.Attacking:
+            agent.isStopped = true;
+            break;
+
+        case YetiState.WaitingAtTent:
+            agent.speed = huntSpeed;
+            agent.isStopped = false;
+            break;
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-18" data-lang="C#" role="tabpanel" aria-labelledby="code-18-tab" hidden>
+              <p class="code__path">YetiAI.cs</p>
+              <pre tabindex="0" aria-label="YetiAI.cs code"><code class="language-csharp">void HandleInvestigationComplete()
+{
+    float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+    float currentNoise = SoundManager.Instance != null ? SoundManager.Instance.GetCurrentNoiseLevel() : 0f;
+
+    if (distanceToPlayer &lt;= 15f &amp;&amp; currentNoise &gt; noiseThresholdForInvestigation)
+    {
+        // Stalk when player is close and making noise
+        ChangeState(YetiState.Stalking);
+    }
+    else if (Random.Range(0f, 1f) &lt; 0.001f) // .1% chance each frame to return to patrol every frame
+    {
+        ChangeState(YetiState.Patrolling);
+    }
+    else
+    {
+        // Stay at investigation point and face player
         Vector3 lookDirection = (player.position - transform.position).normalized;
         lookDirection.y = 0;
         if (lookDirection != Vector3.zero)
         {
             transform.rotation = Quaternion.LookRotation(lookDirection);
         }
-
-        // Update stalking timer
-        stalkTimer += Time.deltaTime;
-
-        // Only play sound if cooldown is complete
-        if (stalkingSoundTimer &lt;= 0f)
-        {
-            PlayGrowlSFX();
-            stalkingSoundCooldown = Random.Range(8, 12);
-            stalkingSoundTimer = stalkingSoundCooldown; // Reset cooldown
-        }
-
-        // Check if stalking duration is complete
-        if (stalkTimer &gt;= stalkDuration)
-        {
-            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-            if (distanceToPlayer &gt; 15f)
-            {
-                // Return to investigation when player gets too far
-                ChangeState(YetiState.Investigating);
-                return;
-            }
-            else
-            {
-                // Attack if player is still close
-                ChangeState(YetiState.Hunting);
-            }
-        }
-
-        float currentNoise = SoundManager.Instance != null ? SoundManager.Instance.GetCurrentNoiseLevel() : 0f;
-        if (currentNoise &gt; noiseThresholdForHunt)
-        {
-            // Attack when over threshold
-            ChangeState(YetiState.Hunting);
-        }
-    }</code></pre>
-              </div>
-              <br />
-              <h4>Hunting</h4>
-              <p>In the hunting state, the yeti will chases the player and the player must reach their tent to escape
-                the yeti. If the player reaches the tent,
-                the yeti transitions to the waiting at tent behavior, where the player must complete a quick time event
-                to successfully escape.
-                If the player fails this quick time event, the yeti will attack and kill the player. If the player
-                doesn't reach the tent,
-                the yeti attacks the player.</p>
-
-              <br />
-              <h5>In YetiAI.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>void HuntBehavior()
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-19" data-lang="C#" role="tabpanel" aria-labelledby="code-19-tab" hidden>
+              <p class="code__path">YetiAI.cs</p>
+              <pre tabindex="0" aria-label="YetiAI.cs code"><code class="language-csharp">void StalkingBehavior()
+{
+    if (!yetiModel.activeSelf)
     {
-        if (!yetiModel.activeSelf)
-        {
-            yetiModel.SetActive(true);
-        }
-        agent.isStopped = false;
-        agent.speed = huntSpeed;
+        yetiModel.SetActive(true);
+    }
+    // Stop moving and track the stalking timer
+    agent.isStopped = true;
 
-        // Start hunting sounds if not already playing
-        if (!isPlayingHuntingSounds)
-        {
-            StartRunningSound();
-        }
-
-        // Directly pursue player (break from circular path)
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(player.position, out hit, 10f, NavMesh.AllAreas))
-        {
-            agent.SetDestination(hit.position);
-        }
-
-        // Only play sound if cooldown is complete
-        if (huntingSoundTimer &lt;= 0f)
-        {
-            PlayGrowlSFX();
-            huntingSoundCooldown = Random.Range(8, 12);
-            huntingSoundTimer = huntingSoundCooldown; // Reset cooldown
-        }
-
-        // Check if close enough to attack
-        if (Vector3.Distance(transform.position, player.position) &lt;= attackDistance)
-        {
-            ChangeState(YetiState.Attacking);
-        }
-    }</code></pre>
-              </div>
-              <br />
-              <h4>Attacking</h4>
-              <p>In the attacking state, the yeti will play an attack animation and kill the player.</p>
-              <br />
-              <h5>In YetiAI.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>void AttackBehavior()
+    // Always face the player during stalking
+    Vector3 lookDirection = (player.position - transform.position).normalized;
+    lookDirection.y = 0;
+    if (lookDirection != Vector3.zero)
     {
-        if (!yetiModel.activeSelf)
-        {
-            yetiModel.SetActive(true);
-        }
+        transform.rotation = Quaternion.LookRotation(lookDirection);
+    }
 
+    // Update stalking timer
+    stalkTimer += Time.deltaTime;
+
+    // Only play sound if cooldown is complete
+    if (stalkingSoundTimer &lt;= 0f)
+    {
+        PlayGrowlSFX();
+        stalkingSoundCooldown = Random.Range(8, 12);
+        stalkingSoundTimer = stalkingSoundCooldown; // Reset cooldown
+    }
+
+    // Check if player tries to escape during stalking
+
+    // Check if stalking duration is complete
+    if (stalkTimer &gt;= stalkDuration)
+    {
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-
-        if (distanceToPlayer &gt; attackDistance)
+        if (distanceToPlayer &gt; 15f)
         {
-            agent.isStopped = false;
-            agent.SetDestination(player.position);
+            // Return to investigation when player gets too far
+            ChangeState(YetiState.Investigating);
+            return;
         }
         else
         {
-            agent.isStopped = true;
-            if (!hasAttacked)
-            {
-                hasAttacked = true;
-                PlayAttackSFX();
-                GameManager.Instance.GameOver("yeti");
-            }
+            // Attack if player is still close
+            ChangeState(YetiState.Hunting);
         }
-    }</code></pre>
-              </div>
-              <br />
-              <h4>Waiting at Tent</h4>
-              <p>In the waiting at tent state, the yeti will wait outside the player's tent until the player completes a
-                quick time event to escape.</p>
-              <br />
-              <h5>In YetiAI.cs</h5>
-              <div aria-label="Code snippet" class="code-snippet">
-                <pre><code>void WaitingAtTentBehavior()
+    }
+
+    float currentNoise = SoundManager.Instance != null ? SoundManager.Instance.GetCurrentNoiseLevel() : 0f;
+    if (currentNoise &gt; noiseThresholdForHunt)
     {
-        if (!yetiModel.activeSelf)
-        {
-            yetiModel.SetActive(true);
-        }
+        // Attack when over threshold
+        ChangeState(YetiState.Hunting);
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-20" data-lang="C#" role="tabpanel" aria-labelledby="code-20-tab" hidden>
+              <p class="code__path">YetiAI.cs</p>
+              <pre tabindex="0" aria-label="YetiAI.cs code"><code class="language-csharp">void HuntBehavior()
+{
+    if (!yetiModel.activeSelf)
+    {
+        yetiModel.SetActive(true);
+    }
+    agent.isStopped = false;
+    agent.speed = huntSpeed;
 
-        if (!agent.pathPending &amp;&amp; agent.remainingDistance &lt;= agent.stoppingDistance + 0.5f)
-        {
-            agent.isStopped = true;
-        }
+    // Start hunting sounds if not already playing
+    if (!isPlayingHuntingSounds)
+    {
+        StartRunningSound();
+    }
 
-        Vector3 lookDirection = (player.position - transform.position).normalized;
-        lookDirection.y = 0;
-        if (lookDirection != Vector3.zero)
-        {
-            transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.LookRotation(lookDirection), Time.deltaTime * 2f);
-        }
+    // Directly pursue player (break from circular path)
+    NavMeshHit hit;
+    if (NavMesh.SamplePosition(player.position, out hit, 10f, NavMesh.AllAreas))
+    {
+        agent.SetDestination(hit.position);
+    }
 
-        if (stalkingSoundTimer &lt;= 0f)
+    // Only play sound if cooldown is complete
+    if (huntingSoundTimer &lt;= 0f)
+    {
+        PlayGrowlSFX();
+        huntingSoundCooldown = Random.Range(8, 12);
+        huntingSoundTimer = huntingSoundCooldown; // Reset cooldown
+    }
+
+    // Check if close enough to attack
+    if (Vector3.Distance(transform.position, player.position) &lt;= attackDistance)
+    {
+        ChangeState(YetiState.Attacking);
+    }
+}
+
+public void WaitAtTent(Vector3 tentPosition)
+{
+    if (currentState == YetiState.Hunting || currentState == YetiState.Stalking)
+    {
+        Debug.Log("Yeti moving to tent and waiting for player...");
+
+        NavMeshHit hit;
+        if (NavMesh.SamplePosition(tentPosition, out hit, 5f, NavMesh.AllAreas))
         {
-            PlayGrowlSFX();
-            stalkingSoundCooldown = Random.Range(5, 10);
-            stalkingSoundTimer = stalkingSoundCooldown;
+            agent.isStopped = false;
+            agent.SetDestination(hit.position);
+            ChangeState(YetiState.WaitingAtTent);
         }
-    }</code></pre>
+    }
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Event-driven noise</h3>
+              <p>Everything the player does adds noise to a single SoundManager, which decays it over time and raises <code>OnNoiseLevelChanged</code> only when the level actually moves. The yeti subscribes to that event instead of polling.</p>
+              <p>Survival and stealth pull against each other: stoking the campfire adds noise the yeti can hear.</p>
+            <div class="system__media">
+            <figure class="media">
+              <div class="frame"><img src="Images/White Maw/ss2.PNG" alt="First-person view holding an axe beside logs and the campfire" width="1920" height="1080" loading="lazy" decoding="async"></div>
+              <figcaption><b>Fuel.</b> Logs keep the fire going, and every log added makes noise.</figcaption>
+            </figure>
+            </div>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-21-tab" aria-controls="code-21" aria-selected="true">SoundManager.cs</button>
+                <button class="code__tab" type="button" role="tab" id="code-22-tab" aria-controls="code-22" aria-selected="false" tabindex="-1">Campfire.cs</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
               </div>
             </div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="code__panel" id="code-21" data-lang="C#" role="tabpanel" aria-labelledby="code-21-tab">
+              <pre tabindex="0" aria-label="SoundManager.cs code"><code class="language-csharp">[SerializeField] private float currentNoiseLevel = 0f;
+[SerializeField] private float noiseDecayRate = 1f; // How quickly noise decreases over time
+[SerializeField] private float maxNoiseLevel = 100f;
 
-  <!-- What I Learned -->
-  <section class="project-overview">
-    <div class="container">
-      <h2 class="section_title">What I <span>Learned</span></h2>
-      <div class="overview-section">
-        <p>This project was a great opportunity for me to design and implement a complex AI system with multiple states
-          and transitions. I learned how to use Unity's
-          NavMesh system to create dynamic movement for the yeti, and how to manage state transitions based on player
-          actions and noise levels If I were to improve this
-          project, I would polish and add more variety to the yeti's behaviors and interactions with the player.
-        </p>
-      </div>
-    </div>
-  </section>
+private float previousNoiseLevel = 0f;
+private const float NOISE_CHANGE_THRESHOLD = 0.1f;
 
-  <section class="project-overview">
-    <div class="container">
-    </div>
-  </section>
-  <script src="Scripts/app.js"></script>
-  <script src="Scripts/gallery.js"></script>
-  <script>
-    const whitemawGalleryData = [
-      {
-        type: "image",
-        src: "Images/White Maw/ss1.PNG",
-        thumbnail: "Images/White Maw/ss1.PNG",
-        title: "Starting scene with subtitled audio",
-      },
-      {
-        type: "image",
-        src: "Images/White Maw/ss2.PNG",
-        thumbnail: "Images/White Maw/ss2.PNG",
-        title: "Player holding axe next to logs and campfire",
-      },
-      {
-        type: "image",
-        src: "Images/White Maw/ss3.PNG",
-        thumbnail: "Images/White Maw/ss3.PNG",
-        title: "Campfire burn at night",
-      },
-      {
-        type: "image",
-        src: "Images/White Maw/ss4.PNG",
-        thumbnail: "Images/White Maw/ss4.PNG",
-        title: "Camp tent in fog",
-      },
-    ];
+public UnityEvent&lt;float&gt; OnNoiseLevelChanged;
+public UnityEvent OnCriticalNoiseLevel;
 
-    // Manual initialization
-    document.addEventListener("DOMContentLoaded", function () {
-      console.log("Manually initializing gallery...");
-      const gallery = new MediaGallery(
-        "whitemawGallery",
-        whitemawGalleryData
-      );
-      console.log("Gallery initialized:", gallery);
-    });
-  </script>
-  <footer>
-    <div class="footer_content">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/kaue-king-13a681304" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="https://github.com/kingkaue" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a>
+// ...
+
+void Update()
+{
+    currentNoiseLevel = Mathf.Max(0f, currentNoiseLevel - (noiseDecayRate * Time.deltaTime));
+
+    if (Mathf.Abs(currentNoiseLevel - previousNoiseLevel) &gt; NOISE_CHANGE_THRESHOLD)
+    {
+        OnNoiseLevelChanged?.Invoke(currentNoiseLevel);
+        previousNoiseLevel = currentNoiseLevel;
+    }
+}
+
+public void AddNoise(float amount)
+{
+    currentNoiseLevel = Mathf.Min(maxNoiseLevel, currentNoiseLevel + amount);
+    OnNoiseLevelChanged?.Invoke(currentNoiseLevel);
+    previousNoiseLevel = currentNoiseLevel;
+    //Debug.Log($"Noise increased by {amount}. Current level: {currentNoiseLevel}");
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-22" data-lang="C#" role="tabpanel" aria-labelledby="code-22-tab" hidden>
+              <pre tabindex="0" aria-label="Campfire.cs code"><code class="language-csharp">// Adds a log to the fire (called when player interacts with fire while carrying log)
+public void AddLog()
+{
+    if (numLogs == 0)
+    {
+        numLogs++;
+        SoundManager.Instance.AddNoise(5f);
+        logsDisplayed[0].SetActive(true);
+        particleObject.transform.localPosition = new Vector3(particleObject.transform.localPosition.x, 0, particleObject.transform.localPosition.z);
+        // First log - start the fire
+        StartFire();
+        AudioManager.Instance.PlaySFX("StokingFire");
+    }
+    // ...
+        }
+
+        SoundManager.Instance.AddNoise(5f);
+        Debug.Log("Added log");
+    }
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Heat survival loop</h3>
+              <p>Body heat drains constantly and reaching zero ends the run. Standing within range of a burning fire restores heat on an interval; each log burns for a fixed time, so the fire has to be fed.</p>
+            <div class="system__media">
+            <figure class="media">
+              <div class="frame"><img src="Images/White Maw/ss3.PNG" alt="The campfire burning at night" width="1920" height="1080" loading="lazy" decoding="async"></div>
+              <figcaption><b>Campfire.</b> The only source of heat.</figcaption>
+            </figure>
+            </div>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-23-tab" aria-controls="code-23" aria-selected="true">HeatSystem.cs</button>
+                <button class="code__tab" type="button" role="tab" id="code-24-tab" aria-controls="code-24" aria-selected="false" tabindex="-1">Campfire.cs</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-23" data-lang="C#" role="tabpanel" aria-labelledby="code-23-tab">
+              <pre tabindex="0" aria-label="HeatSystem.cs code"><code class="language-csharp">void Update()
+{
+    if (!isHeating)
+    {
+        DecreaseHeat(heatDecayRate * Time.deltaTime);
+    }
+}
+
+private void DecreaseHeat(float amount)
+{
+    if (dead) return;
+
+    currentHeat = Mathf.Max(0f, currentHeat - amount);
+    OnHeatChanged?.Invoke(currentHeat);
+
+    if (currentHeat &lt;= 0f &amp;&amp; !dead)
+    {
+        dead = true;
+        GameManager.Instance.GameOver("heat");
+    }
+}
+
+public void RestoreHeat(float amount)
+{
+    if (!dead)
+    {
+        currentHeat = Mathf.Min(maxHeat, currentHeat + amount);
+        OnHeatChanged?.Invoke(currentHeat);
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-24" data-lang="C#" role="tabpanel" aria-labelledby="code-24-tab" hidden>
+              <pre tabindex="0" aria-label="Campfire.cs code"><code class="language-csharp">void Update()
+{
+    distanceFromPlayer = Vector3.Distance(transform.position, player.position);
+
+    if (distanceFromPlayer &gt; heatingRange || !isBurning)
+    {
+        if (isHeating)
+        {
+            isHeating = false;
+            playerHeat.isHeating = false;
+            if (heatingCoroutine != null)
+            {
+                StopCoroutine(heatingCoroutine);
+                heatingCoroutine = null;
+            }
+        }
+    }
+    else
+    {
+        if (!isHeating)
+        {
+            isHeating = true;
+            playerHeat.isHeating = true;
+            heatingCoroutine = StartCoroutine(ApplyHeatOverDelay(delayTime));
+        }
+    }
+}
+
+// Coroutine that applies heat to player over time while near fire
+private IEnumerator ApplyHeatOverDelay(float delay)
+{
+    while (isHeating &amp;&amp; isBurning)
+    {
+        yield return new WaitForSeconds(delay);
+        playerHeat.RestoreHeat(heatingRate); // Restore player heat
+        Debug.Log("Heated");
+    }
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+    </section>
+    <section class="wrap case-section" aria-labelledby="shots-h">
+      <h2 id="shots-h">Screenshots</h2>
+      <ul class="shots" tabindex="0" aria-label="Screenshots, scrolls sideways">
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/White Maw/ss1.PNG" alt="Starting scene with subtitled audio" width="1920" height="1080" loading="lazy" decoding="async"></div>
+              <figcaption>Starting scene with subtitled audio</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/White Maw/ss2.PNG" alt="Player holding an axe next to logs and the campfire" width="1920" height="1080" loading="lazy" decoding="async"></div>
+              <figcaption>Player holding an axe next to logs and the campfire</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/White Maw/ss3.PNG" alt="Campfire burning at night" width="1920" height="1080" loading="lazy" decoding="async"></div>
+              <figcaption>Campfire burning at night</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <div class="frame"><img src="Images/White Maw/ss4.PNG" alt="Camp tent in fog" width="1920" height="1080" loading="lazy" decoding="async"></div>
+              <figcaption>Camp tent in fog</figcaption>
+            </figure>
+          </li>
+      </ul>
+    </section>
+
+    <section class="wrap case-section" aria-labelledby="learned-h">
+      <h2 id="learned-h">What I learned</h2>
+      <div class="prose">
+        <p>This project was a great opportunity to design and implement a complex AI system with multiple states and transitions. I learned how to use Unity’s NavMesh system to create dynamic movement for the yeti, and how to manage state transitions based on player actions and noise levels. If I were to improve this project, I would polish and add more variety to the yeti’s behaviors and interactions with the player.</p>
       </div>
+    </section>
+
+    <nav class="wrap pager" aria-label="More projects">
+      <a href="mechanisoul.html" rel="prev"><span><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Previous</span><strong>Mechanisoul</strong></a>
+      <a class="pager__next" href="crystaldeadline.html" rel="next"><span>Next<svg class="icon icon--fwd" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><strong>Crystal Deadline</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
-
 </html>

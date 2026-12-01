@@ -1,74 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaue King - Resume</title>
-  <link rel="stylesheet" href="Styles/stylesheet.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="Resume of Kaue King, gameplay programmer. View it here or download the PDF or Word version.">
+  <meta name="theme-color" content="#fbfaf7">
+  <meta property="og:title" content="Resume — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="Resume of Kaue King, gameplay programmer. View it here or download the PDF or Word version.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/SORN/SORNCover.PNG">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
 </head>
-
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="navbar_container">
-      <a href="/" id="navbar_logo">
-        <img src="Images/logo.png" alt="Kaue King Logo" class="logo-image" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
       </a>
-      <div class="navbar_toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-      <ul class="navbar_menu">
-        <li class="navbar_item">
-          <a href="index.html" class="navbar_links">Home</a>
-        </li>
-        <li class="navbar_item">
-          <a href="resume.html" class="navbar_links">Resume</a>
-        </li>
-      </ul>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html">Work</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <div class="page-hero">
-    <div class="hero_content">
+  <main id="main">
+    <header class="wrap page-head">
       <h1>Resume</h1>
-      <p>My professional experience, education, and qualifications</p>
+      <p>Skills and game projects on one page. Download it as a PDF or Word file, or read it below.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="Documents/King_Resume.pdf" download><svg class="icon icon--down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>Download PDF</a>
+        <a class="btn" href="Documents/Resume.docx" download><svg class="icon icon--down" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 20h14"/></svg>Download Word (.docx)</a>
+      </div>
+    </header>
+    <div class="wrap">
+      <iframe class="resume-frame" src="Documents/King_Resume.pdf" title="Kaue King resume (PDF)"></iframe>
+      <p class="resume-note">Resume not showing? Some phones can’t display PDFs inline. <a href="Documents/King_Resume.pdf">Open the PDF directly</a>.</p>
     </div>
-  </div>
+  </main>
 
-  <div class="page-content">
-    <section class="resume">
-      <div class="container">
-        <iframe
-          src="Documents/King_Resume.pdf"
-          class="resume-embed"
-          title="Kaue King Resume">
-        </iframe>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="footer_content">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/kaue-king-13a681304" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="https://github.com/kingkaue" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-      </div>
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
+      </ul>
     </div>
   </footer>
 </body>
-<script src="Scripts/app.js"></script>
-
 </html>
