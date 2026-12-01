@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Novel — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="Interactive Novel case study: a solo 2D pixel-art story in Unity with ScriptableObject branching dialogue, dialogue events and Cinemachine cutscenes.">
+  <meta name="theme-color" content="#141210">
+  <meta property="og:title" content="Interactive Novel — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="Interactive Novel case study: a solo 2D pixel-art story in Unity with ScriptableObject branching dialogue, dialogue events and Cinemachine cutscenes.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/logo.png">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html" class="is-active">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap crumb"><a class="text-link" href="index.html"><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All projects</a></div>
+
+    <header class="wrap case-head">
+      <h1>Interactive Novel <span class="case-head__note">(working title)</span></h1>
+      <p class="case-head__lede">A solo 2D pixel-art story in Unity, set at a train station and on board a train. I built the branching dialogue, the events that hand a conversation from one character to another, and the scripted cutscenes.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo developer<small>Class project</small></dd></div>
+        <div><dt>Team</dt><dd>Solo</dd></div>
+        <div><dt>Engine</dt><dd>Unity<small>C#, Cinemachine</small></dd></div>
+        <div><dt>Duration</dt><dd>Feb 2026</dd></div>
+        <div><dt>Status</dt><dd>Class project<small>No public build; code on GitHub</small></dd></div>
+        <div><dt>Links</dt><dd class="facts__links"><a href="https://github.com/kingkaue/interactive-novel">Code<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></dd></div>
+      </dl>
+    </header>
+
+    <figure class="wrap hero-media hero-media--placeholder">
+      <!-- Placeholder cover: swap for a screenshot or clip once available. -->
+      <div class="frame">
+        <div class="cover-type cover-type--novel">
+                <p class="cover-type__line">Working title</p>
+                <p class="cover-type__title">Interactive Novel</p>
+                <div class="cover-type__meta"><span>2D pixel-art story</span><span>Screenshots coming soon</span></div>
+              </div>
+      </div>
+    </figure>
+
+    <section class="wrap case-section overview" aria-label="Overview and contributions">
+      <div class="prose">
+        <h2>Overview</h2>
+            <p>A short narrative game told in 2D pixel art. It opens on a train station platform; after the player’s conversation with Luna, the waiting passengers and the player board the train.</p>
+            <p>Conversations and choices are authored as ScriptableObject assets, so writing a new conversation means making a new asset rather than new code.</p>
+      </div>
+      <div>
+        <h2>My contributions</h2>
+        <ul class="contrib">
+            <li><strong>Everything.</strong> Solo project: design, programming and setup.</li>
+            <li><strong>Branching dialogue</strong> authored as ScriptableObjects, with choices, auto-advance and a character-by-character typewriter.</li>
+            <li><strong>Dialogue events</strong> that pause one NPC’s conversation, start another’s and then resume.</li>
+            <li><strong>Scripted cutscenes</strong> with a dolly camera, NPCs walking to marks, fades and player control lock.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap case-section" aria-labelledby="systems-h">
+      <h2 id="systems-h">Systems</h2>
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Branching dialogue as data</h3>
+              <p>Each conversation is an <code>NPC_Dialogue</code> ScriptableObject: lines, per-line flags for auto-advance, ending and events, choices that jump to other line indexes.</p>
+              <p>The NPC types each line out a character at a time; interacting mid-line completes it, and choices are built as buttons that jump to their target line.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-38-tab" aria-controls="code-38" aria-selected="true">NPC_Dialogue.cs</button>
+                <button class="code__tab" type="button" role="tab" id="code-39-tab" aria-controls="code-39" aria-selected="false" tabindex="-1">NPC.cs</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-38" data-lang="C#" role="tabpanel" aria-labelledby="code-38-tab">
+              <pre tabindex="0" aria-label="NPC_Dialogue.cs code"><code class="language-csharp">using UnityEngine;
+
+[CreateAssetMenu(fileName = "NewNPC_Dialogue", menuName = "NPC Dialogue")]
+public class NPC_Dialogue : ScriptableObject
+{
+    public string npcName;
+    public Sprite npcPortrait;
+    public string[] dialogueLines;
+    public bool[] autoProgressLines;
+    public bool[] endDialogueLines;
+    public bool[] startDialogueEvent;
+    public float typingSpeed = 0.05f;
+    public AudioClip voiceSound;
+    public float voicePitch = 1f;
+    public float autoProgressDelay = 1.5f;
+
+    public DialogueChoice[] choices;
+    public DialogueEvent[] events;
+}
+
+[System.Serializable]
+public class DialogueChoice
+{
+    public int dialogueIndex;           // Line where choices appear
+    public string[] choices;            // Player response options
+    public int[] nextDialogueIndexes;   // Where the choice leads
+}
+
+[System.Serializable]
+public class DialogueEvent
+{
+    public string targetNPCName;
+    public NPC_Dialogue dialogueToPlay;
+    public bool bPauseCurrentDialogue;
+    public bool bHasBeenTriggered;
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-39" data-lang="C#" role="tabpanel" aria-labelledby="code-39-tab" hidden>
+              <pre tabindex="0" aria-label="NPC.cs code"><code class="language-csharp">IEnumerator TypeLine()
+{
+    bIsTyping = true;
+    bLineFullyDisplayed = false;
+    dialogueUI.SetDialogueText("");
+
+    foreach (char letter in dialogueData.dialogueLines[dialogueIndex])
+    {
+        dialogueUI.SetDialogueText(dialogueUI.dialogueText.text += letter);
+        yield return new WaitForSeconds(dialogueData.typingSpeed);
+    }
+
+    bIsTyping = false;
+    bLineFullyDisplayed = true;
+
+    if (dialogueData.startDialogueEvent.Length &gt; dialogueIndex &amp;&amp; dialogueData.startDialogueEvent[dialogueIndex])
+    {
+        TriggerDialogueEvent(dialogueData.events[dialogueIndex]);
+        yield break;
+    }
+
+    if (dialogueData.autoProgressLines.Length &gt; dialogueIndex &amp;&amp; dialogueData.autoProgressLines[dialogueIndex])
+    {
+        yield return new WaitForSeconds(dialogueData.autoProgressDelay);
+        NextLine();
+    }
+}
+
+void NextLine()
+{
+    dialogueUI.ClearChoices();
+
+    if (dialogueData.endDialogueLines.Length &gt; dialogueIndex &amp;&amp; dialogueData.endDialogueLines[dialogueIndex])
+    {
+        EndDialogue();
+        return;
+    }
+
+    foreach (DialogueChoice dialogueChoice in dialogueData.choices)
+    {
+        if (dialogueChoice.dialogueIndex == dialogueIndex)
+        {
+            DisplayChoices(dialogueChoice);
+            return;
+        }
+    }
+
+    if (++dialogueIndex &lt; dialogueData.dialogueLines.Length)
+    {
+        DisplayCurrentLine();
+    }
+    else
+    {
+        EndDialogue();
+    }
+}
+
+void DisplayChoices(DialogueChoice choice)
+{
+    for (int i = 0; i &lt; choice.choices.Length; i++)
+    {
+        int nextIndex = choice.nextDialogueIndexes[i];
+        dialogueUI.CreateChoiceButton(choice.choices[i], () =&gt; ChooseOption(nextIndex));
+    }
+}
+
+void ChooseOption(int nextIndex)
+{
+    dialogueIndex = nextIndex;
+    dialogueUI.ClearChoices();
+    DisplayCurrentLine();
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Dialogue events between characters</h3>
+              <p>A line can fire a dialogue event that hands the conversation to another NPC. The current speaker either ends or pauses, remembering where it stopped; when the other conversation ends, the paused speaker resumes from the next line.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__title">NPC.cs</span>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-40" data-lang="C#">
+              <pre tabindex="0" aria-label="NPC.cs code"><code class="language-csharp">void TriggerDialogueEvent(DialogueEvent dialogueEvent)
+{
+    if (string.IsNullOrEmpty(dialogueEvent.targetNPCName) || dialogueEvent.dialogueToPlay == null)
+        return;
+
+    NPC targetNPC = FindNPCByName(dialogueEvent.targetNPCName);
+
+    if (targetNPC == null)
+    {
+        Debug.LogWarning($"Could not find NPC with name: {dialogueEvent.targetNPCName}");
+        return;
+    }
+
+    if (dialogueEvent.bPauseCurrentDialogue)
+    {
+        PauseDialogue();
+    }
+    else
+    {
+        EndDialogue();
+    }
+
+    dialogueEvent.bHasBeenTriggered = true;
+
+    targetNPC.StartDialogueAtIndex(dialogueEvent.dialogueToPlay, 0);
+}
+
+void PauseDialogue()
+{
+    pausedDialogueData = dialogueData;
+    pausedDialogueIndex = dialogueIndex + 1;
+    bIsPaused = true;
+
+    PausedSpeaker = this;
+
+    StopAllCoroutines();
+    bIsDialogueActive = false;
+    bIsTyping = false;
+    bLineFullyDisplayed = false;
+}
+
+void ResumeDialogue()
+{
+    StartDialogueAtIndex(pausedDialogueData, pausedDialogueIndex);
+    pausedDialogueData = null;
+    bIsPaused = false;
+}
+
+public void EndDialogue()
+{
+    StopAllCoroutines();
+    bIsDialogueActive = false;
+    bLineFullyDisplayed = false;
+    dialogueUI.SetDialogueText("");
+    dialogueUI.ShowDialogueUI(false);
+
+    if (CurrentActiveSpeaker == this)
+    {
+        CurrentActiveSpeaker = null;
+    }
+
+    if (PausedSpeaker != null)
+    {
+        NPC pausedNPC = PausedSpeaker;
+        PausedSpeaker = null;
+        pausedNPC.ResumeDialogue();
+    }
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Scripted cutscenes</h3>
+              <p>The station sequence is a chain of coroutines: a typewritten chapter card over black, a fade in, a Cinemachine spline-dolly shot that hands over to the player camera, and later a boarding walk where every queued character and the player walk to the train door before a fade out loads the next scene. Player input is locked for the duration.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-41-tab" aria-controls="code-41" aria-selected="true">Intro</button>
+                <button class="code__tab" type="button" role="tab" id="code-42-tab" aria-controls="code-42" aria-selected="false" tabindex="-1">Boarding</button>
+                <button class="code__tab" type="button" role="tab" id="code-43-tab" aria-controls="code-43" aria-selected="false" tabindex="-1">Control lock</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-41" data-lang="C#" role="tabpanel" aria-labelledby="code-41-tab">
+              <p class="code__path">TrainStationSequenceController.cs</p>
+              <pre tabindex="0" aria-label="TrainStationSequenceController.cs code"><code class="language-csharp">IEnumerator FullIntroSequence()
+{
+    DisablePlayerControl();
+    if (fadeImage != null)
+    {
+        fadeImage.color = new Color(0, 0, 0, 1);
+    }
+
+    if (introText != null)
+    {
+        introText.text = "";
+        introText.gameObject.SetActive(true);
+    }
+
+    yield return StartCoroutine(TypewriterEffect(introText, introMessage));
+    yield return StartCoroutine(TypewriterEffect(timeText, time));
+
+    yield return new WaitForSeconds(introTextDisplayDuration);
+
+    if (introText != null &amp;&amp; timeText != null)
+    {
+        introText.gameObject.SetActive(false);
+        timeText.gameObject.SetActive(false);
+    }
+
+    StartOpeningSequence();
+
+    yield return StartCoroutine(FadeIn());
+}
+
+IEnumerator DollyCameraSequence()
+{
+    if (dollyComponent != null)
+    {
+        dollyComponent.CameraPosition = 0f;
+
+        float elapsedTime = 0f;
+        while (elapsedTime &lt; cameraAnimationDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            dollyComponent.CameraPosition = Mathf.Lerp(0f, 1f, elapsedTime / cameraAnimationDuration);
+            yield return null;
+        }
+
+        dollyComponent.CameraPosition = 1f;
+    }
+    else
+    {
+        yield return new WaitForSeconds(cameraAnimationDuration);
+    }
+
+    dollyCam.Priority.Value = 0;
+    playerCam.Priority.Value = 10;
+
+    yield return new WaitForSeconds(0.5f);
+
+    EnablePlayerControl();
+    isInSequence = false;
+
+    SubscribeToLunaDialogue();
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-42" data-lang="C#" role="tabpanel" aria-labelledby="code-42-tab" hidden>
+              <p class="code__path">TrainStationSequenceController.cs</p>
+              <pre tabindex="0" aria-label="TrainStationSequenceController.cs code"><code class="language-csharp">IEnumerator BoardingWalkSequence()
+{
+    // ...
+    bool allReachedDoor = false;
+    while (!allReachedDoor)
+    {
+        allReachedDoor = true;
+
+        for (int i = 0; i &lt; queuedCharacters.Length; i++)
+        {
+            if (!characterReachedDoor[i])
+            {
+                float distance = Vector3.Distance(queuedCharacters[i].transform.position, trainDoor.position);
+
+                if (distance &gt; doorReachDistance)
+                {
+                    Vector3 direction = (trainDoor.position - queuedCharacters[i].transform.position).normalized;
+                    queuedCharacters[i].transform.position += direction * walkSpeed * Time.deltaTime;
+
+                    UpdateCharacterAnimation(queuedCharacters[i], direction);
+
+                    allReachedDoor = false;
+                }
+                else
+                {
+                    characterReachedDoor[i] = true;
+                    Debug.Log($"Character {i} ({queuedCharacters[i].transform.name}) reached door and deactivated");
+                    if (queuedCharacters[i].animator != null)
+                    {
+                        queuedCharacters[i].animator.SetFloat("Speed", 0f);
+                    }
+                    queuedCharacters[i].transform.gameObject.SetActive(false);
+                }
+            }
+        }
+
+            // ...
+            yield return null;
+        }
+
+    yield return new WaitForSeconds(0.5f);
+
+    yield return StartCoroutine(FadeOut());
+
+    yield return new WaitForSeconds(0.5f);
+
+    LoadNextScene();
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-43" data-lang="C#" role="tabpanel" aria-labelledby="code-43-tab" hidden>
+              <p class="code__path">TrainStationSequenceController.cs</p>
+              <pre tabindex="0" aria-label="TrainStationSequenceController.cs code"><code class="language-csharp">void DisablePlayerControl()
+{
+    if (playerInputManager != null)
+    {
+        playerInputManager.enabled = false;
+    }
+
+    if (playerRb != null)
+    {
+        playerRb.linearVelocity = Vector2.zero;
+    }
+}
+
+void EnablePlayerControl()
+{
+    if (playerInputManager != null)
+    {
+        playerInputManager.enabled = true;
+    }
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+    </section>
+
+    <nav class="wrap pager" aria-label="More projects">
+      <a href="naturessolace.html" rel="prev"><span><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Previous</span><strong>Nature&#x27;s Solace</strong></a>
+      <a class="pager__next" href="sorn.html" rel="next"><span>Next<svg class="icon icon--fwd" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><strong>S.O.R.N.</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

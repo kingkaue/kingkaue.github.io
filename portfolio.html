@@ -1,145 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaue King - Gameplay Programmer Portfolio</title>
-  <link rel="stylesheet" href="Styles/stylesheet.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="All of Kaue King&#x27;s projects now live on the home page.">
+  <meta name="theme-color" content="#141210">
+  <meta property="og:title" content="Projects — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="All of Kaue King&#x27;s projects now live on the home page.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/SORN/SORNCover.PNG">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
+  <link rel="canonical" href="https://kingkaue.github.io/">
+  <meta http-equiv="refresh" content="0; url=index.html">
 </head>
-
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="navbar_container">
-      <a href="/" id="navbar_logo">
-        <img src="Images/logo.png" alt="Kaue King Logo" class="logo-image" />
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
       </a>
-      <div class="navbar_toggle" id="mobile-menu">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-      <ul class="navbar_menu">
-        <li class="navbar_item">
-          <a href="index.html" class="navbar_links">Home</a>
-        </li>
-        <li class="navbar_item">
-          <a href="resume.html" class="navbar_links">Resume</a>
-        </li>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html" class="is-active">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap redirect">
+    <h1 class="visually-hidden">Projects</h1>
+    <p>All projects are on the home page now. <a href="index.html">Go to the project index</a>.</p>
+  </main>
+  <script>location.replace("index.html" + location.hash);</script>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
       </ul>
-    </div>
-  </nav>
-
-  <div class="page-hero">
-    <div class="hero_content">
-      <h1>Portfolio</h1>
-      <p>
-        Explore my game development projects and technical implementations
-      </p>
-    </div>
-  </div>
-
-  <div class="page-content">
-    <section class="portfolio">
-      <div class="container">
-        <div class="portfolio_grid">
-          <div class="portfolio_item">
-            <div class="portfolio_image">
-              <img src="Images/SORN/SORNCover.PNG" alt="S.O.R.N." />
-            </div>
-            <div class="portfolio_info">
-              <h3>S.O.R.N.</h3>
-              <p>
-                A 3D action mech shooter game where you pilot a mech to fight enemies and complete
-                missions to take your revenge.
-              </p>
-              <div class="portfolio_tags">
-                <span class="portfolio_tag">Developed by <b>Sentinel Games</b></span>
-                <span class="portfolio_tag">Aug 2025 - May 2026</span>
-              </div>
-              <a href="sorn.html" class="project-link">View Project Details →</a>
-            </div>
-          </div>
-          <div class="portfolio_item">
-            <div class="portfolio_image">
-              <img src="Images/Crystal Deadline/CrystalDeadlineCover.PNG" alt="Crystal Deadline" />
-            </div>
-            <div class="portfolio_info">
-              <h3>Crystal Deadline</h3>
-              <p>
-                An 3D dungeon crawler with roguelike elements where you mine crystals to upgrade your gear and
-                fight enemies before the impeding deadline.
-              </p>
-              <div class="portfolio_tags">
-                <span class="portfolio_tag">Developed by <b>Frogs on a Log</b></span>
-                <span class="portfolio_tag">Jan 2026 - Jan 2026</span>
-              </div>
-              <a href="crystaldeadline.html" class="project-link">View Project Details →</a>
-            </div>
-          </div>
-          <div class="portfolio_item">
-            <div class="portfolio_image">
-              <img src="Images/White Maw/whiteMawLogo.png" alt="WhiteMaw" />
-            </div>
-            <div class="portfolio_info">
-              <h3>White Maw</h3>
-              <p>
-                A sound-based survival horror game where you endure a freezing
-                nights as a creature stalks your camp.
-              </p>
-              <div class="portfolio_tags">
-                <span class="portfolio_tag">Developed by <b>Frogs on a Log</b></span>
-                <br />
-                <span class="portfolio_tag">Nov 2025 - Nov 2025</span>
-              </div>
-              <a href="whitemaw.html" class="project-link">View Project Details →</a>
-            </div>
-          </div>
-          <div class="portfolio_item">
-            <div class="portfolio_image">
-              <img src="Images/Nature's Solace/Cover.png" alt="Nature's Solace" />
-            </div>
-            <div class="portfolio_info">
-              <h3>Nature's Solace</h3>
-              <p>
-                A 3D narrative-based RPG game which explores the relationship
-                between human emotions and nature.
-              </p>
-              <div class="portfolio_tags">
-                <span class="portfolio_tag">Developed by <b>Studio Friendship</b></span>
-                <span class="portfolio_tag">Mar 2025 - May 2025</span>
-              </div>
-              <a href="naturessolace.html" class="project-link">View Project Details →</a>
-            </div>
-          </div>
-
-
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="footer_content">
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/kaue-king-13a681304" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="https://github.com/kingkaue" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-      </div>
     </div>
   </footer>
 </body>
-<script src="Scripts/app.js"></script>
-
 </html>

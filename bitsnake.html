@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bit Snake — Kaue King, Gameplay Programmer</title>
+  <meta name="description" content="Bit Snake case study: a solo 2D snake survivors-like in Unity C# with a predictive auto-turret, object pooling and a data-driven upgrade system.">
+  <meta name="theme-color" content="#141210">
+  <meta property="og:title" content="Bit Snake — Kaue King, Gameplay Programmer">
+  <meta property="og:description" content="Bit Snake case study: a solo 2D snake survivors-like in Unity C# with a predictive auto-turret, object pooling and a data-driven upgrade system.">
+  <meta property="og:image" content="https://kingkaue.github.io/Images/logo.png">
+  <link rel="icon" href="Images/logo.png">
+  <link rel="preload" href="Fonts/SchibstedGrotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="Styles/site.css">
+  <script src="Scripts/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <a class="identity" href="index.html">
+        <img class="identity__mark" src="Images/logo.png" width="44" height="44" alt="">
+        <span class="identity__text">
+          <span class="identity__name">Kaue King</span>
+          <span class="identity__role">Gameplay Programmer · Orlando, FL</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+        <li><a href="index.html" class="is-active">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap crumb"><a class="text-link" href="index.html"><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All projects</a></div>
+
+    <header class="wrap case-head">
+      <h1>Bit Snake</h1>
+      <p class="case-head__lede">A solo 2D snake survivors-like in Unity. The main menu says “Welcome to Bit Snake”; you steer a growing snake whose auto-turret shoots down virus bit snakes, all wrapped in a retro Windows-style UI.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Solo developer<small>Class project</small></dd></div>
+        <div><dt>Team</dt><dd>Solo</dd></div>
+        <div><dt>Engine</dt><dd>Unity<small>C#</small></dd></div>
+        <div><dt>Duration</dt><dd>Apr 2026</dd></div>
+        <div><dt>Status</dt><dd>Class project<small>No public build; code on GitHub</small></dd></div>
+        <div><dt>Links</dt><dd class="facts__links"><a href="https://github.com/kingkaue/bit-snake">Code<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></dd></div>
+      </dl>
+    </header>
+
+    <figure class="wrap hero-media hero-media--placeholder">
+      <!-- Placeholder cover: swap for a screenshot or clip once available. -->
+      <div class="frame">
+        <div class="cover-type cover-type--bitsnake">
+                <p class="cover-type__line">Welcome to</p>
+                <p class="cover-type__title">Bit Snake</p>
+                <div class="cover-type__meta"><span>2D snake survivors-like</span><span>Screenshots coming soon</span></div>
+              </div>
+      </div>
+    </figure>
+
+    <section class="wrap case-section overview" aria-label="Overview and contributions">
+      <div class="prose">
+        <h2>Overview</h2>
+            <p>Bit Snake crosses classic snake with a survivors-like: the snake moves on a grid one step at a time, a turret mounted on it fires automatically, and defeated enemy snakes drop experience that feeds a level-up draft of upgrades.</p>
+            <p>Enemy snakes spawn faster and grow longer as the run goes on. The systems below keep targeting cheap, reuse objects instead of creating and destroying them, and make upgrades easy to extend.</p>
+      </div>
+      <div>
+        <h2>My contributions</h2>
+        <ul class="contrib">
+            <li><strong>Everything.</strong> Solo project: design, programming and UI.</li>
+            <li><strong>Predictive auto-turret</strong> that solves for the intercept point and re-targets once per snake step.</li>
+            <li><strong>Object pooling</strong> for enemy snakes, their segments, XP orbs and projectiles.</li>
+            <li><strong>Step movement</strong> on a shared abstract base for the player and enemies, with a buffered input queue.</li>
+            <li><strong>Upgrade system v2</strong>, an improved version of the one I built for Crystal Deadline, with a three-choice level-up draft.</li>
+            <li><strong>Difficulty scaling</strong> of spawn rate and enemy size over time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap case-section" aria-labelledby="systems-h">
+      <h2 id="systems-h">Systems</h2>
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Predictive auto-turret</h3>
+              <p>The turret leads its shots. <code>CalculateAimToTarget</code> solves the projectile-intercept quadratic for the earliest positive time the bullet and the moving target meet, and falls back to the target’s current position when there is no real solution.</p>
+              <p>Target search is subscribed to the snake’s <code>OnMove</code> event, so it runs once per snake step instead of every frame, and skips the overlap query entirely while the current target is still valid and in range.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__title">Turret.cs</span>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-5" data-lang="C#">
+              <pre tabindex="0" aria-label="Turret.cs code"><code class="language-csharp">// Solves equation to predict where the target will be when the bullet arrives
+// Equation: (targetVelocity^2 - bulletVelocity^2)t^2 + 2 * dot(relativePos, targetVelocity) * t + |relativePos|^2 = 0
+private Vector2 CalculateAimToTarget(Vector2 targetPos, Vector2 targetVelocity)
+{
+    Vector2 relativePos = targetPos - (Vector2)muzzleTransform.position;
+
+    float a = targetVelocity.sqrMagnitude - (bulletSpeed * bulletSpeed);
+    float b = 2 * Vector2.Dot(relativePos, targetVelocity);
+    float c = relativePos.sqrMagnitude;
+
+    float discriminant = b * b - 4 * a * c;
+
+    // No real solution
+    if (discriminant &lt; 0)
+    {
+        return targetPos;
+    }
+
+    float sqrtDiscriminant = Mathf.Sqrt(discriminant);
+    float t1 = (-b + sqrtDiscriminant) / (2 * a);
+    float t2 = (-b - sqrtDiscriminant) / (2 * a);
+
+    // Pick the smallest positive time
+    float timeToIntercept = -1;
+    if (t1 &gt; 0.0f &amp;&amp; t2 &gt; 0.0f)
+    {
+        timeToIntercept = Mathf.Min(t1, t2);
+    }
+    else if (t1 &gt; 0)
+    {
+        timeToIntercept = t1;
+    }
+    else if (t2 &gt; 0)
+    {
+        timeToIntercept = t2;
+    }
+
+    // Fall back to current position if no positive intercept
+    if (timeToIntercept &lt;= 0f)
+    {
+        return targetPos;
+    }
+
+    return targetPos + targetVelocity * timeToIntercept;
+}
+
+// Subscribe to player movement so target search runs once per snake step, not every frame
+void OnEnable()
+{
+    InitializeStats();
+
+    PlayerSnakeMovement.Instance.OnMove += FindClosestEnemy;
+    // ...
+}
+
+// Finds the nearest enemy within range
+// Skips the search if the current target is still valid
+private void FindClosestEnemy()
+{
+    // Checks if the current target is still within range and still active
+    if (currentTarget != null &amp;&amp; currentTarget.gameObject.activeInHierarchy &amp;&amp;
+        (transform.position - currentTarget.position).sqrMagnitude &lt; range * range)
+        return;
+
+    Collider2D[] enemies = Physics2D.OverlapCircleAll(transform.position, range, enemyLayer);
+
+    // If no enemies in range, clear target
+    if (enemies.Length == 0)
+    {
+        currentTarget = null;
+        return;
+    }
+
+    Transform closest = null;
+    float closestDistSqr = Mathf.Infinity;
+    foreach (var enemy in enemies)
+    {
+        float distSqr = (transform.position - enemy.transform.position).sqrMagnitude;
+        if (distSqr &lt; closestDistSqr)
+        {
+            closestDistSqr = distSqr;
+            closest = enemy.transform;
+        }
+    }
+
+    currentTarget = closest;
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Object pooling</h3>
+              <p>Enemy snakes, their segments, XP orbs and projectiles all come from Unity’s <code>IObjectPool</code>, so enemies, orbs and bullets are reused during a run instead of being instantiated and destroyed. Each pool’s callbacks wire and unwire events as objects are taken and returned.</p>
+              <p>Orbs and projectiles reset a release flag when they leave the pool, which guards against the same object being released twice.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-6-tab" aria-controls="code-6" aria-selected="true">EnemySpawner.cs</button>
+                <button class="code__tab" type="button" role="tab" id="code-7-tab" aria-controls="code-7" aria-selected="false" tabindex="-1">Turret.cs</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-6" data-lang="C#" role="tabpanel" aria-labelledby="code-6-tab">
+              <pre tabindex="0" aria-label="EnemySpawner.cs code"><code class="language-csharp">private IObjectPool&lt;EnemySnake&gt; snakePool;
+
+// ...
+
+// Initializes all three object pools (snakes, segments, exp orbs)
+void Awake()
+{
+    snakePool = new ObjectPool&lt;EnemySnake&gt;(CreateEnemySnake, OnGetFromSnakePool, OnReleaseToSnakePool,
+        OnDestroyedSnakePoolObject, true, snakePoolDefaultCapacity, snakePoolMaxSize);
+
+    segmentPool = new ObjectPool&lt;EnemySnakeSegment&gt;(CreateEnemySegment, OnGetFromSegmentPool, OnReleaseToSegmentPool,
+        OnDestroyedSegmentPoolObject, true, segmentPoolDefaultCapacity, segmentPoolMaxSize);
+
+    expPool = new ObjectPool&lt;Exp&gt;(CreateExp, OnGetFromExpPool, OnReleaseToExpPool,
+        OnDestroyedExpPoolObject, true, expPoolDefaultCapacity, expPoolMaxSize);
+}
+
+// Unsubscribes from the death event, cleans up segments, and deactivates when returned to pool
+private void OnReleaseToSnakePool(EnemySnake pooledObject)
+{
+    pooledObject.OnDeath -= SpawnExp;
+    pooledObject.Cleanup();
+    pooledObject.gameObject.SetActive(false);
+}
+
+// Resets the release guard and activates the exp orb when taken from the pool
+private void OnGetFromExpPool(Exp pooledObject)
+{
+    pooledObject.SetIsReleased(false);
+    pooledObject.gameObject.SetActive(true);
+}
+
+// Gives score and spawns an exp orb at each segment position
+// Score and exp given scales with snake size and difficulty level
+private void SpawnExp(List&lt;Vector3&gt; positions)
+{
+    int score = positions.Count * scorePerSegment * (1 + difficultyLevel);
+    ScoreManager.Instance.AddScore(score);
+
+    foreach (var pos in positions)
+    {
+        Exp inst = expPool.Get();
+        inst.transform.position = pos;
+        inst.SetExpValue(expAmount * difficultyLevel + 1);
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-7" data-lang="C#" role="tabpanel" aria-labelledby="code-7-tab" hidden>
+              <pre tabindex="0" aria-label="Turret.cs code"><code class="language-csharp">// Gets a projectile from the pool, aims at the calculated intercept point, and fires
+private void Shoot()
+{
+    Projectile projectile = projectilePool.Get();
+    if (projectile == null) return;
+
+    projectile.Damage = bulletDamage;
+
+    // Get the target's velocity for lead calculation
+    // Defaults to zero if not an enemy snake
+    Vector2 targetVelocity = Vector2.zero;
+    if (currentTarget != null)
+    {
+        EnemySnakeMovement enemyMovement = currentTarget.GetComponent&lt;EnemySnakeMovement&gt;();
+        if (enemyMovement != null)
+        {
+            targetVelocity = enemyMovement.Velocity;
+        }
+    }
+
+    Vector2 aimPoint = CalculateAimToTarget(currentTarget.position, targetVelocity);
+
+    Vector2 direction = aimPoint - (Vector2)muzzleTransform.position;
+    float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+    muzzleTransform.rotation = Quaternion.Euler(0, 0, angle);
+
+    projectile.transform.SetPositionAndRotation(muzzleTransform.position, muzzleTransform.rotation);
+    projectile.GetComponent&lt;Rigidbody2D&gt;().linearVelocity = muzzleTransform.right * bulletSpeed;
+    projectile.Deactivate();
+}
+
+private void OnGetFromPool(Projectile pooledObject)
+{
+    pooledObject.SetIsReleased(false);
+    pooledObject.gameObject.SetActive(true);
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Step movement and input queue</h3>
+              <p>Player and enemy snakes share an abstract <code>BaseSnakeMovement</code> that advances one grid cell per step and cycles the last tail segment to the front. Subclasses only decide the next direction and what happens when a move is blocked.</p>
+              <p>The player’s input is queued (up to two presses) so fast turns between steps aren’t lost, and reversals or duplicates are rejected before they’re queued.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-8-tab" aria-controls="code-8" aria-selected="true">BaseSnakeMovement.cs</button>
+                <button class="code__tab" type="button" role="tab" id="code-9-tab" aria-controls="code-9" aria-selected="false" tabindex="-1">PlayerSnakeMovement.cs</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-8" data-lang="C#" role="tabpanel" aria-labelledby="code-8-tab">
+              <pre tabindex="0" aria-label="BaseSnakeMovement.cs code"><code class="language-csharp">public abstract class BaseSnakeMovement : MonoBehaviour
+{
+    public event Action OnMove;     // Fired every time the snake takes a step, used in PlayerSnake to check for enemies in range
+
+    // ...
+
+// Subclasses define how the next direction is chosen
+protected abstract Vector2 GetNextDirection();
+protected virtual bool CanMoveTo(Vector2 nextPos) =&gt; true;
+protected virtual void OnMoveBlocked() { }
+
+    // ...
+
+    private void FixedUpdate()
+    {
+        moveTimer += Time.deltaTime;
+        if (moveTimer &gt;= (1 / moveSpeed))
+        {
+            moveTimer = 0f;
+            currentDirection = GetNextDirection();
+            previousPosition = rb.position;
+            Vector2 nextPos = rb.position + currentDirection;
+            if (!CanMoveTo(nextPos))
+            {
+                OnMoveBlocked();
+                return;
+            }
+            rb.MovePosition(nextPos);
+            HandleTailMovement();
+            OnMove?.Invoke();
+        }
+    }
+
+    // Cycles the last tail segment to the front of the chain
+    private void HandleTailMovement()
+    {
+        if (tailRbs.Count == 0) return;
+
+        tailRbs.Last().MovePosition(previousPosition);
+        tailRbs.Insert(0, tailRbs.Last());
+        tailRbs.RemoveAt(tailRbs.Count - 1);
+    }
+
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-9" data-lang="C#" role="tabpanel" aria-labelledby="code-9-tab" hidden>
+              <pre tabindex="0" aria-label="PlayerSnakeMovement.cs code"><code class="language-csharp">// Inputs are queued so fast inputs between steps aren't lost
+private Queue&lt;Vector2&gt; inputQueue = new Queue&lt;Vector2&gt;();
+
+private Vector2 lastQueuedDirection = Vector2.right;
+private const int MaxQueuedInputs = 2;
+
+// ...
+
+// Validates and queues a new direction from player input
+// Ignores reversal and duplicate inputs
+private void OnMovement(Vector2 direction)
+{
+    // Ignore if the input is opposite the current direction
+    if (Vector2.Dot(direction, currentDirection) == -1)
+    {
+        return;
+    }
+
+    // Snap the input to the dominant axis
+    Vector2 newDirection;
+    if (Mathf.Abs(direction.x) &gt;= Mathf.Abs(direction.y))
+        newDirection = new Vector2(Mathf.Sign(direction.x), 0);
+    else
+        newDirection = new Vector2(0, Mathf.Sign(direction.y));
+
+    // Ignore if the new direction reverses or duplicates the last queued input
+    if (Vector2.Dot(newDirection, lastQueuedDirection) == -1) return;
+    if (newDirection == lastQueuedDirection) return;
+
+    if (inputQueue.Count &lt; MaxQueuedInputs)
+    {
+        inputQueue.Enqueue(newDirection);
+        lastQueuedDirection = newDirection;
+    }
+}
+
+// Returns the next queued input, or holds the current direction if the queue is empty
+protected override Vector2 GetNextDirection()
+{
+    if (inputQueue.Count &gt; 0)
+    {
+        return inputQueue.Dequeue();
+    }
+
+    return currentDirection;
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Upgrade system v2</h3>
+              <p>An improved version of the Crystal Deadline upgrade system. The Stats ScriptableObject is cloned at runtime so upgrades never write back to the asset, and each stat has its own refresh event, so the turret and movement only re-read the values that changed.</p>
+              <p>On level-up the game pauses and a Fisher-Yates shuffle of the upgrade pool deals a three-choice draft.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <div class="code__tabs" role="tablist" aria-label="Files">
+                <button class="code__tab" type="button" role="tab" id="code-10-tab" aria-controls="code-10" aria-selected="true">PlayerStatManager.cs</button>
+                <button class="code__tab" type="button" role="tab" id="code-11-tab" aria-controls="code-11" aria-selected="false" tabindex="-1">UpgradeSelection.cs</button>
+              </div>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-10" data-lang="C#" role="tabpanel" aria-labelledby="code-10-tab">
+              <pre tabindex="0" aria-label="PlayerStatManager.cs code"><code class="language-csharp">// Per-stat events — subscribers call GetStat() in response to refresh their cached values
+public Action OnMoveSpeedUpgrade;
+public Action OnBulletSpeedUpgrade;
+public Action OnFireRateUpgrade;
+public Action OnBulletDamageUpgrade;
+public Action OnRangeUpgrade;
+public Action OnExpGainUpgrade;
+
+// ...
+
+void Awake()
+{
+    if (Instance != null &amp;&amp; Instance != this)
+    {
+        Destroy(gameObject);
+        return;
+    }
+
+    Instance = this;
+
+    // Clone the ScriptableObject so upgrades don't persist between play sessions
+    playerStats = Instantiate(playerStats);
+}
+
+// Applies any upgrade dynamically
+// Fires the corresponding events based on what the upgrade modifies
+public void ApplyUpgrade(StatsUpgrade upgrade)
+{
+    playerStats.UnlockUpgrade(upgrade);
+
+    foreach (var statInfo in upgrade.upgradeToApply)
+    {
+        switch (statInfo.statType)
+        {
+            case Stat.moveSpeed: OnMoveSpeedUpgrade?.Invoke(); break;
+            case Stat.bulletDamage: OnBulletDamageUpgrade?.Invoke(); break;
+            case Stat.bulletSpeed: OnBulletSpeedUpgrade?.Invoke(); break;
+            case Stat.fireRate: OnFireRateUpgrade?.Invoke(); break;
+            case Stat.range: OnRangeUpgrade?.Invoke(); break;
+            case Stat.expGain: OnExpGainUpgrade?.Invoke(); break;
+        }
+    }
+}</code></pre>
+            </div>
+            <div class="code__panel" id="code-11" data-lang="C#" role="tabpanel" aria-labelledby="code-11-tab" hidden>
+              <pre tabindex="0" aria-label="UpgradeSelection.cs code"><code class="language-csharp">// Pauses the game and shows three random upgrades for the player to choose from
+private void TriggerUpgradeSelection()
+{
+    GlobalHelper.Instance.PauseGame();
+    upgradePanel.SetActive(true);
+    ShuffleUpgrades();
+    InitializeButtons();
+}
+
+// Fisher-Yates shuffle — randomizes the upgrade pool
+private void ShuffleUpgrades()
+{
+    for (int i = upgradePool.Count - 1; i &gt; 0; i--)
+    {
+        int randomUnshuffledIndex = UnityEngine.Random.Range(0, i + 1);
+
+        StatsUpgrade temp = upgradePool[i];
+        upgradePool[i] = upgradePool[randomUnshuffledIndex];
+        upgradePool[randomUnshuffledIndex] = temp;
+    }
+}
+
+// Assigns the first 3 shuffled upgrades to the UI buttons
+private void InitializeButtons()
+{
+    for (int i = 0; i &lt; 3; i++)
+    {
+        StatsUpgrade upgrade = upgradePool[i];
+        UpgradeSelectionButton button = upgradeButtons[i];
+        button.SetUpgrade(upgrade);
+        button.InitializeButton();
+    }
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+
+        <article class="system">
+          <div class="system__grid">
+            <div class="system__text">
+              <h3>Difficulty scaling</h3>
+              <p>A difficulty level ticks up on a timer to a cap. Each level shortens the spawn interval down to a floor and raises the maximum enemy snake length, and score and XP scale with the level too.</p>
+            </div>
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__title">EnemySpawner.cs</span>
+              <div class="code__tools">
+                <span class="code__lang">C#</span>
+                <button class="code__copy" type="button" aria-label="Copy code"><svg class="icon icon--copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+              </div>
+            </div>
+            <div class="code__panel" id="code-12" data-lang="C#">
+              <pre tabindex="0" aria-label="EnemySpawner.cs code"><code class="language-csharp">[Header("Scaling Behavior")]
+[SerializeField] private int maxDifficultyLevel = 10;           // Max difficulty
+[SerializeField] private float difficultyInterval = 60f;        // Time per difficulty level (default to 60 sec)
+[SerializeField] private float spawnIntervalReduction = 0.5f;   // Time reduction for spawn interval per difficulty level
+[SerializeField] private float minSpawnInterval = 1f;           // Shortest time interval for enemy snakes to spawn
+[SerializeField] private int maxSizeIncrease = 1;               // Number of segments added to enemy snake per difficulty level
+private int difficultyLevel = 0;
+private float difficultyTimer = 0f;
+
+// ...
+
+// Counts down the spawn and difficulty timers each frame
+void Update()
+{
+    spawnTimer -= Time.deltaTime;
+    if (spawnTimer &lt;= 0)
+    {
+        SpawnEnemy();
+    }
+
+    // Stop increasing difficulty once the cap is reached
+    if (difficultyLevel &lt; maxDifficultyLevel)
+    {
+        difficultyTimer += Time.deltaTime;
+        if (difficultyTimer &gt;= difficultyInterval)
+        {
+            difficultyTimer = 0;
+            difficultyLevel++;
+        }
+    }
+}
+
+// Spawns a new enemy snake at a random valid position with a random size
+void SpawnEnemy()
+{
+    spawnTimer = Mathf.Max(minSpawnInterval, spawnInterval - spawnIntervalReduction * difficultyLevel);
+    Vector2 spawnPos = BoardManager.Instance.GetValidSpawnPosition();
+    EnemySnake snake = snakePool.Get();
+    snake.transform.position = spawnPos;
+    snake.Init(Random.Range(minSize, maxSize + maxSizeIncrease * difficultyLevel), difficultyLevel);
+}</code></pre>
+            </div>
+            <button class="code__more" type="button" aria-expanded="false" hidden><span>Show all lines</span><svg class="icon icon--chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+          </div>
+        </article>
+    </section>
+
+    <nav class="wrap pager" aria-label="More projects">
+      <a href="sorn.html" rel="prev"><span><svg class="icon icon--back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>Previous</span><strong>S.O.R.N.</strong></a>
+      <a class="pager__next" href="mechanisoul.html" rel="next"><span>Next<svg class="icon icon--fwd" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><strong>Mechanisoul</strong></a>
+    </nav>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <p>Kaue King — Gameplay Programmer, Orlando, FL</p>
+      <ul>
+        <li><a href="mailto:kaueking@gmail.com">kaueking@gmail.com</a></li>
+        <li><a href="Documents/King_Resume.pdf">Resume (PDF)</a></li>
+        <li><a href="https://github.com/kingkaue" rel="me">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kaue-king-13a681304" rel="me">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
