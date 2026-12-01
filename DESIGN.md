@@ -2,28 +2,28 @@
 name: Kaue King — Portfolio
 description: A gameplay programmer's portfolio where every project is a system-by-system case study, each system shown as its clip beside its code.
 colors:
-  paper: "oklch(98.6% 0.004 80)"
-  surface: "oklch(96.4% 0.005 80)"
-  surface-2: "oklch(93.8% 0.006 78)"
-  hairline: "oklch(89.5% 0.007 75)"
-  hairline-strong: "oklch(81% 0.008 72)"
-  ink: "oklch(21% 0.012 60)"
-  ink-2: "oklch(40% 0.012 62)"
-  ink-3: "oklch(49% 0.011 65)"
-  signal-vermilion: "oklch(51% 0.17 38)"
-  signal-vermilion-deep: "oklch(44% 0.15 38)"
-  shipped-green: "oklch(55% 0.12 150)"
-  error-red: "oklch(48% 0.17 28)"
-  ink-hover: "oklch(30% 0.012 60)"
-  paper-dim: "oklch(78% 0.008 80)"
+  paper: "oklch(18% 0.008 60)"
+  surface: "oklch(21.5% 0.009 60)"
+  surface-2: "oklch(25% 0.01 60)"
+  hairline: "oklch(29% 0.009 60)"
+  hairline-strong: "oklch(37% 0.01 62)"
+  ink: "oklch(94% 0.008 80)"
+  ink-2: "oklch(80% 0.01 75)"
+  ink-3: "oklch(68% 0.01 70)"
+  signal-amber: "oklch(79% 0.14 70)"
+  signal-amber-bright: "oklch(86% 0.12 75)"
+  shipped-green: "oklch(72% 0.14 150)"
+  error-red: "oklch(70% 0.16 28)"
+  ink-hover: "oklch(84% 0.01 78)"
+  paper-dim: "oklch(70% 0.01 75)"
   media-black: "#000"
-  frame-outline: "oklch(0% 0 0 / 0.1)"
-  syntax-keyword: "oklch(44% 0.14 268)"
-  syntax-type: "oklch(45% 0.09 205)"
-  syntax-function: "oklch(42% 0.1 300)"
-  syntax-string: "oklch(46% 0.11 145)"
-  syntax-number: "oklch(50% 0.13 55)"
-  syntax-comment: "oklch(52% 0.01 70)"
+  frame-outline: "oklch(100% 0 0 / 0.08)"
+  syntax-keyword: "oklch(76% 0.11 268)"
+  syntax-type: "oklch(79% 0.09 200)"
+  syntax-function: "oklch(80% 0.1 310)"
+  syntax-string: "oklch(80% 0.11 145)"
+  syntax-number: "oklch(82% 0.11 60)"
+  syntax-comment: "oklch(62% 0.012 70)"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
@@ -131,26 +131,26 @@ components:
 
 **Creative North Star: "The Annotated Build"**
 
-The site reads like a well-kept engineering notebook laid next to the game it describes: warm paper, dark tinted ink, hairline rules, and real media. Nothing on the page competes with the work. The home page is a dense, scannable index of every project from the first viewport, and each project page walks its systems one at a time, each one a clip or screenshot beside the code that drives it.
+The site reads like a well-kept engineering notebook laid next to the game it describes: warm graphite, light tinted ink, hairline rules, and real media. Nothing on the page competes with the work. The home page is a dense, scannable index of every project from the first viewport, and each project page walks its systems one at a time, each one a clip or screenshot beside the code that drives it.
 
-It is the standard developer-portfolio grammar played straight at a high craft level. Density is moderate: a recruiter can read role, engine, team and outcome off any project tile in a glance, and the depth (code, clips, what was learned) sits one click and one scroll away. Personality comes from precision, not decoration: tabular metadata in mono, a single vermilion accent that only ever means "you can act on this", and browser surfaces (selection, focus ring, caret, scrollbars) themed from the palette.
+It is the standard developer-portfolio grammar played straight at a high craft level. Density is moderate: a recruiter can read role, engine, team and outcome off any project tile in a glance, and the depth (code, clips, what was learned) sits one click and one scroll away. Personality comes from precision, not decoration: tabular metadata in mono, a single amber accent that only ever means "you can act on this", and browser surfaces (selection, focus ring, caret, scrollbars) themed from the palette.
 
 It replaces the previous near-black, neon-green, condensed-display look with full-screen hero and skill chips. None of that survives: no glow, no gradients, no glass, no chips.
 
 **Key Characteristics:**
-- Light, warm paper ground; ink tinted toward the same warm hue.
-- One accent (signal vermilion) for links, focus and active state only.
+- Dark, warm graphite ground (like a code editor); light ink tinted toward the same warm hue.
+- One accent (signal amber) for links, focus and active state only.
 - Grotesk for everything a person reads; mono only for code and for metadata labels.
 - Hairline rules instead of boxes; media sits in thin-outlined frames.
 - Every system is a pair: media or explanation on the left, code on the right.
 
 ## Colors
 
-A warm, nearly achromatic paper-and-ink palette with one saturated signal color.
+A warm, nearly achromatic graphite-and-ink dark palette with one saturated signal color.
 
 ### Primary
-- **Signal Vermilion** (signal-vermilion): link text, the active-nav underline, the selected code-tab underline, focus rings, the caret, and the text-selection wash (at 14% alpha). Never a fill for large areas or buttons.
-- **Deep Vermilion** (signal-vermilion-deep): hover state for links and project titles.
+- **Signal Amber** (signal-amber): link text, the active-nav underline, the selected code-tab underline, focus rings, the caret, and the text-selection wash (at 18% alpha). Never a fill for large areas or buttons.
+- **Deep Vermilion** (signal-amber-deep): hover state for links and project titles.
 
 ### Tertiary
 - **Shipped Green** (shipped-green): the filled status dot on projects that are publicly released, and the copy-button success check. Nothing else.
@@ -173,7 +173,7 @@ A warm, nearly achromatic paper-and-ink palette with one saturated signal color.
 Syntax colors (syntax-keyword blue-violet, syntax-type teal, syntax-function plum, syntax-string green, syntax-number amber, syntax-comment warm gray) are scoped to code blocks and never appear in UI.
 
 ### Named Rules
-**The One Signal Rule.** Vermilion marks what you can act on or where you are. If it isn't a link, a focus ring, or an active state, it isn't vermilion.
+**The One Signal Rule.** Vermilion marks what you can act on or where you are. If it isn't a link, a focus ring, or an active state, it isn't amber.
 
 **The Shipped Dot Rule.** Green appears only as the "released" status dot. Never use it to decorate.
 
@@ -227,7 +227,7 @@ Gently rounded and consistent: 4px (sm) on small controls (nav links, code tabs,
 - **Press:** `scale(0.97)` over 140ms with a strong ease-out.
 
 ### Navigation
-Text links in Ink 2 at UI size, 44px tall hit area. Hover adds a Surface wash. The current page (or "Work" on any project page) is Ink with a 2px vermilion underline. External links carry a small up-right arrow. On phones the five links sit in one row; below 368px they wrap.
+Text links in Ink 2 at UI size, 44px tall hit area. Hover adds a Surface wash. The current page (or "Work" on any project page) is Ink with a 2px amber underline. External links carry a small up-right arrow. On phones the five links sit in one row; below 368px they wrap.
 
 ### Project row
 A fast-scanning list, one row per project: a small 16:10 cover, then title with the year in mono beside it, role, engine / language / team as a slash-separated mono list, and a one-line (ellipsis-truncated) description, with the status line and links at the row's end — a filled green dot for released work, a hollow dot otherwise, above a "Case study" link and, where a public repo exists, a second "Team repo" or "Code" link. The whole row is clickable via a stretched case-study link; the code link sits in its own stacking context above that overlay so both stay independently focusable and keyboard-reachable. Hover scales the cover by 2.5% over 700ms and turns the title Deep Vermilion. Keyboard focus outlines the whole row. Below 640px the cover sits beside the title and the status/links wrap to a full-width line under it.
@@ -236,11 +236,11 @@ A fast-scanning list, one row per project: a small 16:10 cover, then title with 
 For projects without screenshots (Bit Snake, Interactive Novel): a typographic cover in the same frame, title set large, with a mono line above and a mono meta row below ("Screenshots coming soon"). Bit Snake is Ink with mono title; Interactive Novel is Surface 2 with grotesk title. Swap the `div.cover-type` for an `<img>` when screenshots arrive.
 
 ### Fact row (TL;DR)
-A definition list under a hairline: mono Ink 3 labels, UI-size Ink values with an optional smaller Ink 2 second line. Links are vermilion with the external arrow.
+A definition list under a hairline: mono Ink 3 labels, UI-size Ink values with an optional smaller Ink 2 second line. Links are amber with the external arrow.
 
 ### Code block (signature component)
 - **Container:** Surface body, Hairline border, 10px radius.
-- **Bar:** Paper, 44px. A single file shows its name in mono; several files become tabs (ARIA tablist, arrow keys, Home/End) with the selected tab on Surface 2 and a vermilion underline. Right side: language label and a copy button whose icon cross-fades to a green check (scale 0.25 → 1, blur 4px → 0, 200ms).
+- **Bar:** Paper, 44px. A single file shows its name in mono; several files become tabs (ARIA tablist, arrow keys, Home/End) with the selected tab on Surface 2 and a amber underline. Right side: language label and a copy button whose icon cross-fades to a green check (scale 0.25 → 1, blur 4px → 0, 200ms).
 - **Body:** JetBrains Mono 13px / 1.65, ligatures off, scrolls horizontally, max 34rem tall. Blocks over 24 lines collapse to 26rem with a fade mask and a "Show all N lines" toggle (chevron flips).
 - **Syntax:** highlighted at runtime by a small vanilla tokenizer; HTML stays plain escaped code.
 - **Blueprints:** blueprintUE embeds live in the same component as a tab panel with a note and an "Open on blueprintUE" link.
@@ -249,7 +249,7 @@ A definition list under a hairline: mono Ink 3 labels, UI-size Ink values with a
 Videos: `controls muted playsinline preload="metadata"`, a poster frame extracted from the clip, and the source attached only when the clip nears the viewport. YouTube: a click-to-load facade (thumbnail plus play pill) that swaps in a youtube-nocookie iframe; captions credit the channel.
 
 ### Inputs / Fields
-Paper fill, Hairline Strong border, 6px radius, 44px min height. Hover darkens the border to Ink 3; focus turns it vermilion with a 3px vermilion wash ring. Invalid fields get an Error Red border and a message that names the fix.
+Paper fill, Hairline Strong border, 6px radius, 44px min height. Hover darkens the border to Ink 3; focus turns it amber with a 3px amber wash ring. Invalid fields get an Error Red border and a message that names the fix.
 
 ## Do's and Don'ts
 
@@ -257,7 +257,7 @@ Paper fill, Hairline Strong border, 6px radius, 44px min height. Hover darkens t
 - **Do** pair every system with its proof: a clip or screenshot on the left, code on the right; stack them below 960px.
 - **Do** mark trimmed code with `// ...` and keep excerpts real.
 - **Do** set file names, dates, counts and labels in JetBrains Mono at 12–13px, and keep sentences in Schibsted Grotesk.
-- **Do** keep vermilion to links, focus and active state, and green to the released dot.
+- **Do** keep amber to links, focus and active state, and green to the released dot.
 - **Do** respect `prefers-reduced-motion`: the one page-load reveal (home tiles, 55ms stagger, 640ms expo ease-out with a 4px blur) and all hover motion switch off.
 
 ### Don't:

@@ -22,40 +22,40 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Neutral ground: warm paper, one step of surface, hairlines */
-  --paper: oklch(98.6% 0.004 80);
-  --surface: oklch(96.4% 0.005 80);
-  --surface-2: oklch(93.8% 0.006 78);
-  --line: oklch(89.5% 0.007 75);
-  --line-strong: oklch(81% 0.008 72);
+  /* Neutral ground: warm graphite, two steps of surface, hairlines */
+  --paper: oklch(18% 0.008 60);
+  --surface: oklch(21.5% 0.009 60);
+  --surface-2: oklch(25% 0.01 60);
+  --line: oklch(29% 0.009 60);
+  --line-strong: oklch(37% 0.01 62);
 
-  /* Tinted ink */
-  --ink: oklch(21% 0.012 60);
-  --ink-2: oklch(40% 0.012 62);
-  --ink-3: oklch(49% 0.011 65);
+  /* Tinted ink (light on dark) */
+  --ink: oklch(94% 0.008 80);
+  --ink-2: oklch(80% 0.01 75);
+  --ink-3: oklch(68% 0.01 70);
 
   /* The one accent: links, focus, active state. Nothing else. */
-  --accent: oklch(51% 0.17 38);
-  --accent-strong: oklch(44% 0.15 38);
-  --accent-wash: oklch(51% 0.17 38 / 0.14);
+  --accent: oklch(79% 0.14 70);
+  --accent-strong: oklch(86% 0.12 75);
+  --accent-wash: oklch(79% 0.14 70 / 0.18);
 
   /* Status dot for shipped work only */
-  --shipped: oklch(55% 0.12 150);
-  --error: oklch(48% 0.17 28);
+  --shipped: oklch(72% 0.14 150);
+  --error: oklch(70% 0.16 28);
 
   /* Media-only neutrals */
-  --ink-hover: oklch(30% 0.012 60);
-  --paper-dim: oklch(78% 0.008 80);
+  --ink-hover: oklch(84% 0.01 78);
+  --paper-dim: oklch(70% 0.01 75);
   --media-black: #000;
-  --frame-outline: oklch(0% 0 0 / 0.1);
+  --frame-outline: oklch(100% 0 0 / 0.08);
 
   /* Syntax (inside code blocks only) */
-  --syn-kw: oklch(44% 0.14 268);
-  --syn-ty: oklch(45% 0.09 205);
-  --syn-fn: oklch(42% 0.1 300);
-  --syn-str: oklch(46% 0.11 145);
-  --syn-num: oklch(50% 0.13 55);
-  --syn-com: oklch(52% 0.01 70);
+  --syn-kw: oklch(76% 0.11 268);
+  --syn-ty: oklch(79% 0.09 200);
+  --syn-fn: oklch(80% 0.1 310);
+  --syn-str: oklch(80% 0.11 145);
+  --syn-num: oklch(82% 0.11 60);
+  --syn-com: oklch(62% 0.012 70);
 
   /* Type */
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -99,9 +99,9 @@
   --dur-med: 260ms;
 
   /* Depth: one soft, offset shadow for raised media, nothing else */
-  --shadow-media: 0 1px 2px oklch(21% 0.012 60 / 0.06), 0 8px 24px -12px oklch(21% 0.012 60 / 0.22);
+  --shadow-media: 0 1px 2px oklch(0% 0 0 / 0.3), 0 8px 24px -12px oklch(0% 0 0 / 0.6);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* ---------- Reset / base ---------- */
@@ -163,7 +163,7 @@ a {
   color: var(--accent);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: oklch(51% 0.17 38 / 0.35);
+  text-decoration-color: oklch(79% 0.14 70 / 0.4);
   text-underline-offset: 0.22em;
   transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
 }
@@ -640,8 +640,8 @@ a:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
 .project-row__media .cover-type__line,
 .project-row__media .cover-type__meta { display: none; }
 .cover-type--bitsnake {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--media-black);
+  color: var(--ink);
 }
 .cover-type--bitsnake .cover-type__title {
   font-family: var(--font-mono);
