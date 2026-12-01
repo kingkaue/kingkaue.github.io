@@ -541,8 +541,7 @@ a:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
   align-items: center;
   gap: var(--s-4);
 }
-.project-row__case,
-.project-row__code {
+.project-row__case {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
@@ -550,11 +549,8 @@ a:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
   font-weight: 550;
   text-decoration: none;
 }
-.project-row__case .icon,
-.project-row__code .icon { transition: transform var(--dur-fast) var(--ease-out); }
-/* Stretched-link pattern: the case-study link covers the whole row;
-   the code link sits in its own stacking context above it so both
-   stay independently focusable and clickable. */
+.project-row__case .icon { transition: transform var(--dur-fast) var(--ease-out); }
+/* Stretched-link pattern: the "More" link covers the whole row. */
 .project-row__case::after {
   content: "";
   position: absolute;
@@ -567,13 +563,6 @@ a:hover { color: var(--accent-strong); text-decoration-color: currentColor; }
   outline-offset: 4px;
   border-radius: var(--r-md);
 }
-.project-row__code {
-  position: relative;
-  z-index: 2;
-  color: var(--ink-2);
-}
-.project-row__code:hover { color: var(--accent-strong); }
-.project-row__code[hidden] { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .project-row:hover .project-row__media img { transform: scale(1.025); }
