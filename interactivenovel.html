@@ -48,8 +48,8 @@
         <div><dt>Team</dt><dd>Solo</dd></div>
         <div><dt>Engine</dt><dd>Unity<small>C#, Cinemachine</small></dd></div>
         <div><dt>Duration</dt><dd>Feb 2026</dd></div>
-        <div><dt>Status</dt><dd>Class project<small>No public build</small></dd></div>
-        <div><dt>Links</dt><dd>None yet</dd></div>
+        <div><dt>Status</dt><dd>Class project<small>No public build; code on GitHub</small></dd></div>
+        <div><dt>Links</dt><dd class="facts__links"><a href="https://github.com/kingkaue/interactive-novel">Code<svg class="icon icon--out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></dd></div>
       </dl>
     </header>
 
@@ -74,7 +74,7 @@
         <h2>My contributions</h2>
         <ul class="contrib">
             <li><strong>Everything.</strong> Solo project: design, programming and setup.</li>
-            <li><strong>Branching dialogue</strong> authored as ScriptableObjects, with choices, auto-advance and a typewriter with per-character voice blips.</li>
+            <li><strong>Branching dialogue</strong> authored as ScriptableObjects, with choices, auto-advance and a character-by-character typewriter.</li>
             <li><strong>Dialogue events</strong> that pause one NPC’s conversation, start another’s and then resume.</li>
             <li><strong>Scripted cutscenes</strong> with a dolly camera, NPCs walking to marks, fades and player control lock.</li>
         </ul>
@@ -87,7 +87,7 @@
           <div class="system__grid">
             <div class="system__text">
               <h3>Branching dialogue as data</h3>
-              <p>Each conversation is an <code>NPC_Dialogue</code> ScriptableObject: lines, per-line flags for auto-advance, ending and events, choices that jump to other line indexes, and a voice clip and pitch for the speaker’s typewriter blips.</p>
+              <p>Each conversation is an <code>NPC_Dialogue</code> ScriptableObject: lines, per-line flags for auto-advance, ending and events, choices that jump to other line indexes.</p>
               <p>The NPC types each line out a character at a time; interacting mid-line completes it, and choices are built as buttons that jump to their target line.</p>
             </div>
           <div class="code">
